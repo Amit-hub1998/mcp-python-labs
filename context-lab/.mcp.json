@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"support-context": {
+			"type": "stdio",
+			"command": "D:\\context-lab\\.venv\\Scripts\\python.exe",
+			"args": [
+				"server.py"
+			]
+		}
+	}
+}

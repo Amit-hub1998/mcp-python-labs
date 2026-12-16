@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Webinar 1: MCP and Agent-to-Agent Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on the Model Context Protocol (MCP) and the Agent-to-Agent (A2A) protocol. Readers follow a timed agenda, click through small simulators of an agent loop, an MCP server and an A2A hand-off, copy a short Python lab, and take a quiz. A light, single-page course handout with a sticky section menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 1</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#agent">1 Agents</a><a href="#mcp">2 MCP</a><a href="#lab1">Lab 1</a><a href="#lab2">Lab 2</a><a href="#a2a">3 A2A</a><a href="#safety">Safety</a><a href="#quiz">Quiz</a><a href="#more">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">Agentic AI Engineering</span><span class="pill">Webinar 1 of 5</span><span class="pill">9:30 to 11:30 am</span><span class="pill">Level: beginner</span></div>
+  <h1>MCP and Agent-to-Agent Protocols</h1>
+  <p>How an AI agent connects to your tools, and how one agent hands work to another. Today you build one small connector and watch an agent use it.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🧠</i><b>Explain an agent</b><span>Say in one line how an agent differs from a chatbot.</span></div>
+  <div class="tile sand"><i>🔌</i><b>Build an MCP server</b><span>About 40 lines of Python, two tools, real agent using it.</span></div>
+  <div class="tile leaf"><i>🤝</i><b>Read an A2A hand-off</b><span>Follow how one agent gives a task to another agent.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>9:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>9:40</td><td>Part 1: From chatbot to agent</td><td>Concept</td></tr>
+<tr><td>9:55</td><td>Part 2: What MCP is and why it exists</td><td>Concept</td></tr>
+<tr><td>10:10</td><td>Lab 1: Build your first MCP server</td><td>Hands-on</td></tr>
+<tr><td>10:35</td><td>Short break</td><td></td></tr>
+<tr><td>10:40</td><td>Lab 2: Connect it to your agent, then make a retry safe</td><td>Hands-on</td></tr>
+<tr><td>11:00</td><td>Part 3: Agent-to-Agent (A2A)</td><td>Concept and demo</td></tr>
+<tr><td>11:15</td><td>Safety checklist and quiz</td><td>Together</td></tr>
+<tr><td>11:25</td><td>Wrap-up and practice task</td><td>Together</td></tr>
+</table></div>
+<p>If you fall behind in a lab, do not worry. Every code block on this page has a Copy button, so you can catch up in a minute.</p>
+</section>
+
+<section id="setup">
+<span class="time">9:30 · 10 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<p>If a step fails, tell us in the chat and keep watching. You can still follow everything on this page, and the "try it here" boxes work without any setup.</p>
+<ol class="steps">
+<li><b>Open a terminal in an empty folder called <code>orders-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.10 or newer.
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Create a private Python environment in the folder and install the MCP library.</b> Pick the option that matches your version.
+<h3>Option 1: your Python is 3.10 or newer</h3>
+<div class="code os-win">py -m venv .venv
+.venv\Scripts\python -m pip install "mcp[cli]"</div>
+<div class="code os-unix">python3 -m venv .venv
+.venv/bin/python -m pip install "mcp[cli]"</div>
+<h3>Option 2: your Python is older, for example 3.9</h3>
+<p>These three lines download a newer Python just for this folder. Nothing else on your machine changes.</p>
+<div class="code os-win">py -m pip install --user uv
+py -m uv venv --python 3.12 --seed .venv
+.venv\Scripts\python -m pip install "mcp[cli]"</div>
+<div class="code os-unix">python3 -m pip install --user uv
+python3 -m uv venv --python 3.12 --seed .venv
+.venv/bin/python -m pip install "mcp[cli]"</div>
+<p>No Python at all? Install Python 3.12 from <a href="https://www.python.org/downloads/">python.org/downloads</a><span class="os-win"> (tick "Add python.exe to PATH" in the installer)</span>, open a new terminal, and use Option 1.</p></li>
+<li><b>Check that it worked.</b> This must print <code>MCP is ready</code>.
+<div class="code os-win">.venv\Scripts\python -c "import mcp; print('MCP is ready')"</div>
+<div class="code os-unix">.venv/bin/python -c "import mcp; print('MCP is ready')"</div></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot signed in, <b>or</b> Claude Code installed and signed in.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr><td><code>No matching distribution found for mcp[cli]</code></td><td>Your Python is older than 3.10</td><td>Use Option 2</td></tr>
+<tr><td><code>command not found: python</code> or <code>pip</code></td><td>On Mac and Linux the commands are <code>python3</code> and <code>python3 -m pip</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr><td><code>no matches found: mcp[cli]</code></td><td>The quotes are missing</td><td>Keep the double quotes: <code>"mcp[cli]"</code></td></tr>
+<tr class="os-linux"><td><code>ensurepip is not available</code></td><td>Ubuntu and Debian ship Python without the venv part</td><td><code>sudo apt install python3-venv</code>, then try again</td></tr>
+<tr class="os-win"><td><code>running scripts is disabled on this system</code></td><td>PowerShell blocks the "activate" script</td><td>You do not need to activate. Use the commands on this page, which call <code>.venv\Scripts\python</code> directly</td></tr>
+<tr><td>The install hangs or is blocked</td><td>Office network or proxy</td><td>Try a personal network or hotspot, or follow along with the "try it here" boxes</td></tr>
+</table></div>
+<p>Why <code>.venv</code>? It keeps this lab's Python separate from everything else on your machine, and it lets every command on this page work the same way on all systems.</p>
+<p class="note">Tested on a Mac with <code>mcp</code> 2.3.0: Option 1 on Python 3.12, Option 2 starting from Python 3.9, and Claude Code as the agent. The Windows and Linux commands follow the same steps but were not run on those systems.</p>
+</section>
+
+<section id="agent">
+<span class="time">9:40 · 15 min</span>
+<h2>Part 1: From chatbot to agent</h2>
+<div class="say">A chatbot <b>talks</b>. An agent <b>does</b>. The difference is tools and a loop.</div>
+<div class="grid g3">
+  <div class="tile white"><i>💬</i><b>Chatbot</b><span>You ask, it answers from what it already knows. It cannot check your order.</span></div>
+  <div class="tile white"><i>🧰</i><b>Tool</b><span>A small function the AI is allowed to call, like "get order" or "send email".</span></div>
+  <div class="tile white"><i>🔁</i><b>Agent loop</b><span>Think, call a tool, read the result, think again. Repeat until the job is done.</span></div>
+</div>
+
+<div class="sim" id="loop">
+  <div class="simt">Try it · One question, step by step</div>
+  <div class="flow">
+    <div class="node" data-n="user"><i>🧑</i>You</div>
+    <div class="node" data-n="agent"><i>🤖</i>Agent (the AI model)</div>
+    <div class="node" data-n="tool"><i>🛠️</i>Tool: get_order</div>
+    <div class="node" data-n="sys"><i>🗄️</i>Order system</div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+<p><b>Remember:</b> the AI model never touches your systems directly. It only <i>asks</i> for a tool to be called. Your code decides what really happens.</p>
+</section>
+
+<section id="mcp">
+<span class="time">9:55 · 15 min</span>
+<h2>Part 2: What MCP is and why it exists</h2>
+<div class="say"><b>MCP</b> (Model Context Protocol) is one standard plug between AI agents and tools. Build a connector once, and any agent that speaks MCP can use it.</div>
+
+<div class="sim" id="nm">
+  <div class="simt">Try it · Why a standard helps</div>
+  <div class="btns"><button aria-pressed="true" data-m="0">Without MCP</button><button aria-pressed="false" data-m="1">With MCP</button></div>
+  <svg viewBox="0 0 600 190" role="img" aria-label="Three agents connected to four systems" style="width:100%;height:auto"></svg>
+  <div class="cap" aria-live="polite"></div>
+</div>
+
+<h3>The three roles</h3>
+<div class="grid g3">
+  <div class="tile mint"><i>🏠</i><b>Host</b><span>The app you work in. Example: VS Code with Copilot, or Claude Code.</span></div>
+  <div class="tile sand"><i>🔗</i><b>Client</b><span>The part inside the host that keeps one connection to one server.</span></div>
+  <div class="tile leaf"><i>🧩</i><b>Server</b><span>The connector you build. It offers tools to the agent. Today: an orders server.</span></div>
+</div>
+
+<h3>What a server can offer</h3>
+<div class="scroll"><table>
+<tr><th>Feature</th><th>In plain words</th><th>Example</th></tr>
+<tr><td><b>Tools</b></td><td>Actions the AI can ask to run</td><td><code>get_order</code>, <code>refund_order</code></td></tr>
+<tr><td><b>Resources</b></td><td>Data the AI can read</td><td>A refund policy document</td></tr>
+<tr><td><b>Prompts</b></td><td>Ready-made instructions a user can pick</td><td>"Summarise this customer's history"</td></tr>
+</table></div>
+<p>Today we use <b>tools</b> only. The server and the host talk over a <b>transport</b>: <code>stdio</code> for a server running on your own machine (today), or Streamable HTTP for a server on the network.</p>
+</section>
+
+<section id="lab1">
+<span class="time lab">10:10 · Lab 1 · 25 min</span>
+<h2>Lab 1: Build your first MCP server</h2>
+<p>Our story: a small online shop. Customers ask "where is my order?" and "please refund me". We build the connector that lets an agent answer safely.</p>
+<ol class="steps">
+<li>In your <code>orders-lab</code> folder, create a file called <code>server.py</code> and paste this code.
+<div class="code" id="server"><span class="c"># server.py  -  a tiny MCP server for a shop's orders</span>
+from typing import Annotated
+from pydantic import Field
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+
+mcp = MCPServer("orders")
+
+<span class="c"># Practice data. In real life this would be your order system.</span>
+ORDERS = {
+    "ORD-1001": {"item": "Wireless headphones", "amount_inr": 2499, "status": "delivered"},
+    "ORD-1002": {"item": "Office chair", "amount_inr": 8999, "status": "shipped"},
+    "ORD-1003": {"item": "Laptop stand", "amount_inr": 1299, "status": "delivered"},
+}
+
+<span class="c"># An order id must look like ORD-1001. Anything else is rejected.</span>
+OrderId = Annotated[str, Field(pattern=r"^ORD-\d{4}$")]
+
+
+@mcp.tool()
+def get_order(order_id: OrderId) -&gt; dict:
+    """Look up one order by its id, for example ORD-1001."""
+    if order_id not in ORDERS:
+        raise ToolError(f"No order found with id {order_id}")
+    return {"order_id": order_id, **ORDERS[order_id]}
+
+
+if __name__ == "__main__":
+    mcp.run()</div></li>
+<li>Read it once. Three things make it an MCP server:
+  <ul>
+    <li><code>MCPServer("orders")</code> creates the server.</li>
+    <li><code>@mcp.tool()</code> turns a normal Python function into a tool.</li>
+    <li>The text in <code>""" ... """</code> is what the AI reads to decide when to use the tool. Write it clearly.</li>
+  </ul></li>
+<li>Test it without any AI. Run this in the terminal. It opens the <b>MCP Inspector</b> in your browser.
+<div class="code os-win">npx -y @modelcontextprotocol/inspector .venv\Scripts\python server.py</div>
+<div class="code os-unix">npx -y @modelcontextprotocol/inspector .venv/bin/python server.py</div>
+In the Inspector: connect, open <b>Tools</b>, choose <code>get_order</code>, type <code>ORD-1001</code> and run it. Press <code>Ctrl+C</code> in the terminal to stop it. The Inspector needs Node.js. If you do not have Node.js, skip this step and continue with Lab 2.</li>
+<li>Now type <code>1001</code> (a wrong id) and run it again. You get an error <b>before</b> your function even runs. That is the pattern rule doing its job.</li>
+</ol>
+
+<div class="sim" id="trace">
+  <div class="simt">No laptop today? Try the server here</div>
+  <div class="btns">
+    <button data-t="list">🔎 Discover tools</button>
+    <button data-t="get">📦 get_order ORD-1001</button>
+    <button data-t="bad">⛔ Wrong id: 1001</button>
+    <button data-t="none">❓ Unknown: ORD-9999</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:150px"><span class="c">Click a button. You will see what the agent sends and what the server answers.</span></div>
+  <small style="color:var(--soft)">These are replays of the answers this exact server gave in our test run. The messages are shortened for reading.</small>
+</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">10:40 · Lab 2 · 20 min</span>
+<h2>Lab 2: Connect it to your agent</h2>
+<p>Pick the tab for the tool you use. Both end the same way: you ask a question in plain English and the agent calls your tool.</p>
+<div class="sim" id="host">
+  <div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+  <div class="btns"><button aria-pressed="true" data-h="vs">VS Code + GitHub Copilot</button><button aria-pressed="false" data-h="cc">Claude Code</button></div>
+  <div data-p="vs">
+    <ol class="steps">
+      <li>First get the full path of your environment's Python. Run this and copy the line it prints.
+      <div class="code os-win">.venv\Scripts\python -c "import sys; print(sys.executable)"</div>
+      <div class="code os-unix">.venv/bin/python -c "import sys; print(sys.executable)"</div></li>
+      <li>Press <code class="os-win">Ctrl+Shift+P</code><code class="os-mac">Cmd+Shift+P</code><code class="os-linux">Ctrl+Shift+P</code> and run <b>MCP: Add Server</b>.</li>
+      <li>Choose <b>Command (stdio)</b>. For the command, paste the Python path, type a space, then <code>server.py</code>. Name it <code>orders</code> and save it for this workspace.</li>
+      <li>Open Copilot Chat in agent mode and ask the question below. Approve the tool call when VS Code asks.</li>
+    </ol>
+    <p>Use <b>MCP: List Servers</b> to see whether <code>orders</code> is running. If the path has spaces in it, put it in double quotes.</p>
+  </div>
+  <div data-p="cc" hidden>
+    <ol class="steps">
+      <li>In the terminal, inside the <code>orders-lab</code> folder, run:
+      <div class="code os-win">claude mcp add orders -- .venv\Scripts\python server.py</div>
+      <div class="code os-unix">claude mcp add orders -- .venv/bin/python server.py</div></li>
+      <li>Start Claude Code with <code>claude</code> and type <code>/mcp</code> to check that <code>orders</code> is connected.</li>
+      <li>Ask the question below. Approve the tool call when asked.</li>
+    </ol>
+  </div>
+</div>
+<div class="code wrap">Where is my order ORD-1002, and what did I buy?</div>
+<div class="say">Look at what just happened. You never told the agent which function to call. It read your tool's description, chose <code>get_order</code>, filled in the id, and turned the result into a sentence.</div>
+<div class="warn"><b>If the server does not start:</b> the host is probably using a different Python from the one where you installed <code>mcp</code>. Always give it the Python inside your <code>.venv</code> folder, as shown above. Never use plain <code>python</code> as the command.</div>
+
+<h3>Now the impressive part: a refund that is safe to retry</h3>
+<p>Networks fail. An agent that gets no answer will try again. If "try again" means "refund again", the customer gets paid twice. We fix this with one small idea: a <b>request key</b>.</p>
+<ol class="steps">
+<li>Add this to <code>server.py</code>, just above the line <code>if __name__ == "__main__":</code>
+<div class="code" id="refund">REFUNDS = {}  <span class="c"># request_key -&gt; refund already given</span>
+
+
+@mcp.tool()
+def refund_order(order_id: OrderId, request_key: str) -&gt; dict:
+    """Refund a delivered order. When you retry, send the same request_key,
+    so the customer is never refunded twice."""
+    if request_key in REFUNDS:
+        return {**REFUNDS[request_key], "note": "Already refunded. No new refund."}
+    order = ORDERS.get(order_id)
+    if order is None:
+        raise ToolError(f"No order found with id {order_id}")
+    if order["status"] != "delivered":
+        raise ToolError("Only delivered orders can be refunded")
+    result = {"order_id": order_id, "refunded_inr": order["amount_inr"], "status": "refunded"}
+    REFUNDS[request_key] = result
+    return result</div></li>
+<li>Restart the server (VS Code: <b>MCP: List Servers</b>, choose <code>orders</code>, restart. Claude Code: exit and start <code>claude</code> again).</li>
+<li>Ask your agent: <i>"Refund order ORD-1001. Use request key req-7."</i> Then ask the very same thing again.</li>
+<li>Ask: <i>"Refund order ORD-1002 with request key req-8."</i> The server refuses, because the chair is not delivered yet.</li>
+</ol>
+
+<div class="sim" id="trace2">
+  <div class="simt">Try it here · Refund, then retry</div>
+  <div class="btns">
+    <button data-t="r1">💸 Refund ORD-1001 (key req-7)</button>
+    <button data-t="r2">🔁 Retry with the same key</button>
+    <button data-t="r3">🚫 Refund ORD-1002 (not delivered)</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:150px"><span class="c">Click the first button, then the second.</span></div>
+  <div class="grid g2"><div class="tile leaf"><b id="rc">0 refunds paid</b><span>Money that actually left the shop</span></div><div class="tile sand"><b id="tc">0 refund requests</b><span>Times the agent asked</span></div></div>
+</div>
+<p>The technical word is <b>idempotency</b>: doing the same request twice has the same effect as doing it once.</p>
+</section>
+
+<section id="a2a">
+<span class="time">11:00 · 15 min</span>
+<h2>Part 3: Agent-to-Agent (A2A)</h2>
+<div class="say"><b>MCP</b> connects an agent to <b>tools</b>. <b>A2A</b> connects an agent to <b>another agent</b>.</div>
+<p>In a real company, the support agent should not decide large refunds alone. A separate refund agent, owned by the finance team, does that. A2A is the open standard that lets the two agents work together even if different teams built them with different tools.</p>
+<div class="grid g3">
+  <div class="tile mint"><i>🪪</i><b>Agent Card</b><span>A small public file that says "who I am and what I can do". Like a visiting card.</span></div>
+  <div class="tile sand"><i>📨</i><b>Message</b><span>What one agent sends to the other. "Please refund ORD-1001."</span></div>
+  <div class="tile leaf"><i>📋</i><b>Task</b><span>The job being tracked. It has a status: submitted, working, completed, failed.</span></div>
+</div>
+
+<div class="sim" id="a2asim">
+  <div class="simt">Try it · A hand-off between two agents</div>
+  <div class="flow">
+    <div class="node" data-n="you"><i>🧑</i>Customer</div>
+    <div class="node" data-n="sup"><i>🎧</i>Support agent</div>
+    <div class="node" data-n="ref"><i>💰</i>Refund agent</div>
+    <div class="node" data-n="mcp"><i>🧩</i>Orders MCP server</div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+
+<h3>What an Agent Card looks like</h3>
+<div class="code"><span class="c">// Served at  https://refunds.example.com/.well-known/agent-card.json</span>
+{
+  "name": "Refund Agent",
+  "description": "Checks refund rules and issues refunds for delivered orders.",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "id": "issue-refund",
+      "name": "Issue a refund",
+      "description": "Refund one delivered order. Needs an order id and a request key."
+    }
+  ]
+}</div>
+<p>This card is shortened for reading. A real card has a few more fields, such as the address to call and the input types the agent accepts. In this webinar we read and trace A2A. We do not code it today.</p>
+
+<h3>MCP or A2A?</h3>
+<div class="scroll"><table>
+<tr><th></th><th>MCP</th><th>A2A</th></tr>
+<tr><td><b>Connects</b></td><td>Agent to a tool or data</td><td>Agent to another agent</td></tr>
+<tr><td><b>The other side</b></td><td>Does exactly what is asked</td><td>Thinks and decides for itself</td></tr>
+<tr><td><b>How you find it</b></td><td>The server lists its tools</td><td>The agent publishes an Agent Card</td></tr>
+<tr><td><b>Typical call</b></td><td>Quick, one answer</td><td>A task that can take time and report status</td></tr>
+<tr><td><b>Our example</b></td><td><code>get_order</code></td><td>"Refund agent, please handle this refund"</td></tr>
+</table></div>
+<p>They work together. In our story the refund agent itself uses the orders MCP server.</p>
+</section>
+
+<section id="safety">
+<span class="time">11:15 · 5 min</span>
+<h2>Five safety habits</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Give the smallest power needed</b><span>A "read order" tool should not be able to refund. Separate tools, separate permissions.</span></div>
+  <div class="tile white"><b>2. Check every input</b><span>Our pattern rule stopped <code>1001</code> before any code ran.</span></div>
+  <div class="tile white"><b>3. Make retries safe</b><span>Use a request key for anything that moves money or changes data.</span></div>
+  <div class="tile white"><b>4. Keep a human in the loop</b><span>Let the host ask for approval before actions that cannot be undone.</span></div>
+  <div class="tile white"><b>5. Only connect servers you trust</b><span>An MCP server runs code on your machine. Treat it like installing software.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Discover → Connect → Delegate → Govern → Observe.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">11:20 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">11:25 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>Agent = model + tools + loop</b><span>The model asks. Your code acts.</span></div>
+  <div class="tile sand"><b>MCP = one plug for tools</b><span>Build the connector once. Any MCP host can use it.</span></div>
+  <div class="tile leaf"><b>A2A = agents working together</b><span>Agent Card, message, task with a status.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Add a third tool, <code>list_orders()</code>, that returns all order ids with their status.</li>
+<li>Ask your agent: <i>"Which of my orders can be refunded right now?"</i> Watch it call two tools on its own.</li>
+<li>Change one tool description to something vague, like "does stuff". Ask the same question. Notice how the agent gets worse. Change it back.</li>
+</ol>
+
+<h3>Glossary</h3>
+<dl>
+<dt>Agent</dt><dd>An AI model that can call tools in a loop to finish a task.</dd>
+<dt>Tool</dt><dd>A function the AI is allowed to ask for, with a name, a description and typed inputs.</dd>
+<dt>MCP</dt><dd>Model Context Protocol. An open standard for connecting agents to tools and data.</dd>
+<dt>Host, client, server</dt><dd>The app you use, its connection manager, and the connector that offers tools.</dd>
+<dt>stdio</dt><dd>The simplest transport. The host starts your server as a local program and talks to it directly.</dd>
+<dt>A2A</dt><dd>Agent2Agent protocol. An open standard for agents to find each other and share tasks.</dd>
+<dt>Agent Card</dt><dd>A small JSON file describing an agent and its skills.</dd>
+<dt>Idempotency</dt><dd>Doing the same request twice has the same effect as doing it once.</dd>
+<dt>Least privilege</dt><dd>Give each tool and agent only the access it really needs.</dd>
+</dl>
+
+<h3>Official references</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io">Model Context Protocol</a> and its <a href="https://github.com/modelcontextprotocol/python-sdk">Python SDK</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/mcp-servers">MCP servers in VS Code</a></li>
+<li><a href="https://code.claude.com/docs/en/mcp">MCP in Claude Code</a></li>
+<li><a href="https://a2a-protocol.org/latest/specification/">A2A protocol specification</a></li>
+</ul>
+
+<footer>AltEdge · Agentic AI Engineering · Webinar 1 of 5. All order data on this page is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons on code blocks that hold commands or code
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Generic stepper
+function stepper(root,steps){ let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?'<b>Ready.</b> Press Next step.':'<b>Step '+(i+1)+' of '+steps.length+'.</b> '+steps[i].t;
+    $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next step ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); }
+
+stepper($('#loop'),[
+ {on:['user'],t:'You ask: <code>Where is my order ORD-1002?</code>'},
+ {on:['agent'],t:'The agent thinks: "I do not know this. But I have a tool called <code>get_order</code>. I will ask for it."'},
+ {on:['agent','tool'],t:'The agent requests a tool call: <code>get_order(order_id="ORD-1002")</code>. It only asks. It does not run anything itself.'},
+ {on:['tool','sys'],t:'Your tool code runs and reads the order system.'},
+ {on:['tool','agent'],t:'The result comes back: <code>{"item":"Office chair","status":"shipped"}</code>'},
+ {on:['agent','user'],t:'The agent reads the result and answers you: "Your office chair has shipped and is on its way."'}]);
+
+stepper($('#a2asim'),[
+ {on:['you','sup'],t:'The customer writes: "My headphones are faulty. I want a refund for ORD-1001."'},
+ {on:['sup','ref'],t:'The support agent reads the refund agent\'s <b>Agent Card</b> and finds the skill "Issue a refund".'},
+ {on:['sup','ref'],t:'It sends a <b>message</b>: "Refund ORD-1001, request key req-7." The refund agent creates a <b>task</b>. Status: <code>submitted</code>.'},
+ {on:['ref','mcp'],t:'Status: <code>working</code>. The refund agent checks its rules, then calls the MCP tool <code>refund_order</code>.'},
+ {on:['ref','sup'],t:'Status: <code>completed</code>. The result comes back: "Refunded ₹2,499 for ORD-1001."'},
+ {on:['sup','you'],t:'The support agent tells the customer: "Your refund of ₹2,499 has been issued." Two agents, two teams, one clear contract.'}]);
+
+// N x M picture
+(function(){ const root=$('#nm'),svg=$('svg',root),cap=$('.cap',root);
+  const A=['Copilot','Claude','Your bot'],S=['Orders','Payments','Email','Database'];
+  const box=(x,y,w,t,f)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="${f}"/><text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-family="Inter,Arial" font-size="14" font-weight="600" fill="#14213d">${t}</text>`;
+  function draw(m){ let h='';
+    const ax=i=>70+i*190, sx=i=>20+i*146;
+    if(!m){ A.forEach((a,i)=>S.forEach((s,j)=>h+=`<line x1="${ax(i)+50}" y1="44" x2="${sx(j)+60}" y2="146" stroke="#b91c1c" stroke-width="1.6" opacity=".7"/>`)); }
+    else{ A.forEach((a,i)=>h+=`<line x1="${ax(i)+50}" y1="44" x2="300" y2="80" stroke="#0f766e" stroke-width="2.4"/>`);
+      S.forEach((s,j)=>h+=`<line x1="300" y1="112" x2="${sx(j)+60}" y2="146" stroke="#0f766e" stroke-width="2.4"/>`);
+      h+=`<rect x="240" y="78" width="120" height="34" rx="17" fill="#0f766e"/><text x="300" y="100" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="700" fill="#fff">MCP</text>`; }
+    A.forEach((a,i)=>h+=box(ax(i),10,100,a,'#cdebe5')); S.forEach((s,j)=>h+=box(sx(j),146,120,s,'#fbe6c8'));
+    svg.innerHTML=h;
+    cap.innerHTML=m?'<b>3 + 4 = 7 connectors.</b> Each agent speaks MCP once. Each system gets one MCP server. Add a new agent and it works with everything.'
+                   :'<b>3 × 4 = 12 custom integrations.</b> Every agent needs its own code for every system. Add one more agent and you write four more.';
+    $$('button',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m)); }
+  $$('button',root).forEach(b=>b.onclick=()=>draw(+b.dataset.m)); draw(0); })();
+
+// Server replays
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const T={
+ list:['tools/list','{}','ok','[\n  { "name": "get_order",\n    "description": "Look up one order by its id, for example ORD-1001.",\n    "input": { "order_id": { "type": "string", "pattern": "^ORD-\\\\d{4}$" } } }\n]'],
+ get:['tools/call  get_order','{ "order_id": "ORD-1001" }','ok','{ "order_id": "ORD-1001", "item": "Wireless headphones",\n  "amount_inr": 2499, "status": "delivered" }'],
+ bad:['tools/call  get_order','{ "order_id": "1001" }','bad','Error executing tool get_order: 1 validation error\norder_id: String should match pattern \'^ORD-\\d{4}$\''],
+ none:['tools/call  get_order','{ "order_id": "ORD-9999" }','bad','Error executing tool get_order: No order found with id ORD-9999'],
+ r1:['tools/call  refund_order','{ "order_id": "ORD-1001", "request_key": "req-7" }','ok','{ "order_id": "ORD-1001", "refunded_inr": 2499, "status": "refunded" }'],
+ r2:['tools/call  refund_order','{ "order_id": "ORD-1001", "request_key": "req-7" }','w','{ "order_id": "ORD-1001", "refunded_inr": 2499, "status": "refunded",\n  "note": "Already refunded. No new refund." }'],
+ r3:['tools/call  refund_order','{ "order_id": "ORD-1002", "request_key": "req-8" }','bad','Error executing tool refund_order: Only delivered orders can be refunded']};
+let paid=false,asked=0;
+['#trace','#trace2'].forEach(id=>{ const root=$(id),out=$('.code',root);
+  $$('button',root).forEach(b=>b.onclick=()=>{ const k=b.dataset.t,[m,a,c,r]=T[k];
+    let res=r,cls=c;
+    if(k==='r2'&&!paid){ res=T.r1[3]; cls='ok'; }
+    if(k==='r1'&&paid){ res=T.r2[3]; cls='w'; }
+    out.innerHTML=`<span class="c">agent  →  server</span>\n${esc(m)}\n${esc(a)}\n\n<span class="c">server →  agent</span>\n<span class="${cls}">${esc(res)}</span>`;
+    if(id==='#trace2'){ if(k==='r1'||k==='r2'){asked++;paid=true} if(k==='r3')asked++;
+      $('#rc').textContent=(paid?1:0)+(paid?' refund paid':' refunds paid'); $('#tc').textContent=asked+(asked===1?' refund request':' refund requests'); } }); });
+
+// Operating system choice: changes every command on the page
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ os=v; document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Host tabs
+(function(){ const root=$('#host'); $$('button[data-h]',root).forEach(b=>b.onclick=()=>{
+  $$('button[data-h]',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('[data-p]',root).forEach(p=>p.hidden=p.dataset.p!==b.dataset.h); }); })();
+
+// Quiz
+const Q=[
+ ['What makes an agent different from a chatbot?',['It uses a bigger AI model','It can call tools in a loop to get a job done','It always gives longer answers'],1,'Tools and a loop. The model asks for actions and reads the results.'],
+ ['What is MCP for?',['Connecting an agent to tools and data in a standard way','Training an AI model','Making an AI model faster'],0,'One standard plug between agents and tools.'],
+ ['In today\'s lab, what was the MCP server?',['VS Code','GitHub Copilot','Our server.py file'],2,'VS Code is the host. server.py is the server that offers the tools.'],
+ ['How does the agent decide which tool to use?',['It reads each tool\'s name and description','It tries all tools one by one','The user must name the tool'],0,'That is why a clear description matters so much.'],
+ ['The agent retries a refund with the same request key. What happens?',['The customer is refunded twice','The server crashes','The first result is returned and no new money moves'],2,'That is idempotency: twice has the same effect as once.'],
+ ['The support agent wants the finance team\'s refund agent to handle a case. Which protocol fits?',['MCP','A2A','stdio'],1,'A2A connects an agent to another agent.']];
+(function(){ const box=$('#qz'),sc=$('.score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); })();
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+</script>
+</body>
+</html>

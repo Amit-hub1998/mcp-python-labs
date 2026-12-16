@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.exe
+Softwares/*.msi
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

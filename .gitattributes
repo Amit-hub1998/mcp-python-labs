@@ -1,0 +1,2 @@
+# Keep LF everywhere, so kb/ stays byte-identical to what make_kb.py writes.
+* text=auto eol=lf

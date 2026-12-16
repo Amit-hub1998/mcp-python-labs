@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"orders": {
+			"type": "stdio",
+			"command": "D:\\orders-lab\\.venv\\Scripts\\python.exe",
+			"args": [
+				"server.py"
+			]
+		}
+	}
+}

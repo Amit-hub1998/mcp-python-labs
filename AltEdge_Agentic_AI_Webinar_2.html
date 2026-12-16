@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Webinar 2: Context Engineering Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on context engineering for AI agents: retrieval with freshness and citations, memory with an expiry, and a small knowledge graph, using a retail support agent as the example. Readers follow a timed agenda, pick Windows, Mac or Linux commands, copy a knowledge base, a search script and an MCP server, compare a naive and an engineered context for the same question, and take a quiz. A light, single-page course handout with a sticky section menu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+.pick button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.doclist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.doclist span{font:13px var(--mono);background:var(--panel);border-radius:8px;padding:4px 8px}
+.doclist span.old{background:var(--sand);text-decoration:line-through;color:var(--soft)}
+.doclist span.new{background:var(--mint)}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 2</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#ctx">1 Context</a><a href="#lab1">Lab 1</a><a href="#retr">2 Retrieval</a><a href="#lab2">Lab 2</a><a href="#mem">3 Memory</a><a href="#lab3">Lab 3</a><a href="#safety">Safety</a><a href="#quiz">Quiz</a><a href="#more">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">Agentic AI Engineering</span><span class="pill">Webinar 2 of 5</span><span class="pill">9:30 to 11:30 am</span><span class="pill">Level: beginner</span></div>
+  <h1>Context Engineering: Memory, Retrieval and a Small Graph</h1>
+  <p>An agent can only be as right as the text you put in front of it. Today you give a support agent the right policy, the right customer facts and the right memories, and you watch the answer change.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🏷️</i><b>Retrieve the right text</b><span>Current version only, small pieces, with the source named.</span></div>
+  <div class="tile sand"><i>🕸️</i><b>Connect the facts</b><span>Order → customer → membership → policy, in one tool call.</span></div>
+  <div class="tile leaf"><i>💾</i><b>Give the agent a memory</b><span>A note saved today is used in a new chat tomorrow, and expires.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>9:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>9:40</td><td>Part 1: What is context, and how it fails</td><td>Concept</td></tr>
+<tr><td>9:55</td><td>Lab 1: A naive search, and a wrong answer</td><td>Hands-on</td></tr>
+<tr><td>10:10</td><td>Part 2: Retrieval you can trust</td><td>Concept</td></tr>
+<tr><td>10:20</td><td>Lab 2: Engineer the context</td><td>Hands-on</td></tr>
+<tr><td>10:40</td><td>Short break</td><td></td></tr>
+<tr><td>10:45</td><td>Part 3: Memory and a small graph</td><td>Concept</td></tr>
+<tr><td>10:55</td><td>Lab 3: Give the context to a real agent</td><td>Hands-on</td></tr>
+<tr><td>11:20</td><td>Safety habits and quiz</td><td>Together</td></tr>
+<tr><td>11:25</td><td>Wrap-up and practice task</td><td>Together</td></tr>
+</table></div>
+<p>If you fall behind, do not worry. Every file and prompt on this page has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">9:30 · 10 min</span>
+<h2>Setup check</h2>
+<p>This is the same setup as Webinar 1, in a new folder. Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in a new, empty folder called <code>context-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.10 or newer for Lab 3. Labs 1 and 2 work on any Python 3.
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Create a private Python environment in the folder and install the MCP library.</b> Pick the option that matches your version.
+<h3>Option 1: your Python is 3.10 or newer</h3>
+<div class="code os-win">py -m venv .venv
+.venv\Scripts\python -m pip install "mcp[cli]"</div>
+<div class="code os-unix">python3 -m venv .venv
+.venv/bin/python -m pip install "mcp[cli]"</div>
+<h3>Option 2: your Python is older, for example 3.9</h3>
+<p>These three lines download a newer Python just for this folder. Nothing else on your machine changes.</p>
+<div class="code os-win">py -m pip install --user uv
+py -m uv venv --python 3.12 --seed .venv
+.venv\Scripts\python -m pip install "mcp[cli]"</div>
+<div class="code os-unix">python3 -m pip install --user uv
+python3 -m uv venv --python 3.12 --seed .venv
+.venv/bin/python -m pip install "mcp[cli]"</div></li>
+<li><b>Check that it worked.</b> This must print <code>MCP is ready</code>.
+<div class="code os-win">.venv\Scripts\python -c "import mcp; print('MCP is ready')"</div>
+<div class="code os-unix">.venv/bin/python -c "import mcp; print('MCP is ready')"</div></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot signed in, <b>or</b> Claude Code installed and signed in.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr><td><code>No matching distribution found for mcp[cli]</code></td><td>Your Python is older than 3.10</td><td>Use Option 2</td></tr>
+<tr><td><code>command not found: python</code> or <code>pip</code></td><td>On Mac and Linux the commands are <code>python3</code> and <code>python3 -m pip</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr><td><code>no matches found: mcp[cli]</code></td><td>The quotes are missing</td><td>Keep the double quotes: <code>"mcp[cli]"</code></td></tr>
+<tr class="os-linux"><td><code>ensurepip is not available</code></td><td>Ubuntu and Debian ship Python without the venv part</td><td><code>sudo apt install python3-venv</code>, then try again</td></tr>
+<tr class="os-win"><td><code>running scripts is disabled on this system</code></td><td>PowerShell blocks the "activate" script</td><td>You do not need to activate. Use the commands on this page, which call <code>.venv\Scripts\python</code> directly</td></tr>
+<tr><td>The install hangs or is blocked</td><td>Office network or proxy</td><td>Do Labs 1 and 2, which need no install, and follow Lab 3 with the "try it here" boxes</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with <code>mcp</code> 2.3.0: Option 1 on Python 3.13, Option 2 starting from Python 3.9, and Labs 1 and 2 also directly on Python 3.9, with Claude Code as the agent. The Windows and Linux commands follow the same steps but were not run on those systems, and the VS Code with Copilot steps were not run.</p>
+</section>
+
+<section id="ctx">
+<span class="time">9:40 · 15 min</span>
+<h2>Part 1: What is context, and how it fails</h2>
+<div class="say"><b>Context</b> is everything the model can read when it answers: your instructions, the conversation, tool results and any documents you add. The model knows nothing about your company except what is in the context.</div>
+<p>Our story: the retail support agent from Webinar 1. A customer writes: <b>"Can I return my headphones after 20 days?"</b> The agent says yes. The correct answer was no. The model did not fail. <b>The context failed</b>: someone gave it the 2024 policy.</p>
+<div class="grid g3">
+  <div class="tile white"><i>📜</i><b>Stale</b><span>An old version of a document is still in the folder, and search likes it.</span></div>
+  <div class="tile white"><i>📚</i><b>Too much</b><span>Ten documents for one question. The important line is lost in the middle, and you pay for every word.</span></div>
+  <div class="tile white"><i>🧩</i><b>Missing a link</b><span>The policy is right, but nobody told the agent this customer is a Gold member.</span></div>
+</div>
+<p>Models read in <b>tokens</b>. One token is about four characters of English. The <b>context window</b> is the most tokens a model can read at once. Your <b>context budget</b> is how many you choose to spend on one question. Fewer, better tokens usually give a better answer.</p>
+
+<div class="sim pick" id="two">
+  <div class="simt">Try it · Same question, two contexts</div>
+  <p style="margin:0 0 8px"><b>Customer:</b> Can I return my headphones after 20 days?</p>
+  <div class="btns"><button data-k="naive">😬 Naive context</button><button data-k="smart">🧠 Engineered context</button></div>
+  <div class="grid g2" style="margin-top:10px">
+    <div><div class="bignum" aria-live="polite"></div><div class="doclist"></div><div class="cap" style="min-height:0"></div></div>
+    <div class="code wrap" style="min-height:150px"><span class="c">Click a button.</span><span class="ok"></span></div>
+  </div>
+  <small style="color:var(--soft)">Real numbers and real answers from our test run with Claude Code. Your model's wording will differ.</small>
+</div>
+</section>
+
+<section id="lab1">
+<span class="time lab">9:55 · Lab 1 · 15 min</span>
+<h2>Lab 1: A naive search, and a wrong answer</h2>
+<p>First we build the problem, so we can see it with our own eyes.</p>
+<ol class="steps">
+<li>Create a file called <code>make_kb.py</code>, paste this code, and save it. It creates a small knowledge base: 12 short policy documents. Everything in it is made up.
+<div class="code" id="f-kb"># make_kb.py - creates a small knowledge base for a retail support agent. Everything is made up.
+import os
+
+os.makedirs("kb", exist_ok=True)
+
+DOCS = {
+"returns-2024.md": ("returns", "2024-04-01", "", """Return policy.
+
+You can return headphones, speakers and other electronics within 30 days of delivery. Return the headphones in the original box. Return requests after 30 days are not accepted.
+
+Clothing and home products can be returned within 30 days of delivery."""),
+"returns-2026.md": ("returns", "2026-01-01", "", """Return policy.
+
+Electronics, including headphones, can be returned within 15 days of delivery. The product must be in its original box.
+
+All other products can be returned within 10 days of delivery.
+
+A return request after the return window is not accepted, unless a membership policy says something else."""),
+"festive-sale-2025.md": ("festive-returns", "2025-10-01", "2025-11-30", """Festive sale returns.
+
+During the festive sale, any product, including headphones, can be returned within 45 days of delivery. This offer covers orders placed during the sale only."""),
+"gold-members.md": ("membership", "2026-01-01", "", """Gold membership benefits.
+
+Gold members can return any product within 30 days of delivery. This is longer than the normal return window.
+
+Gold members also get free delivery on every order."""),
+"refunds.md": ("refunds", "2026-01-01", "", """Refund policy.
+
+When we receive the product back, the refund is sent to the original payment method within one week.
+
+Cash on delivery orders are refunded to a bank account."""),
+"shipping.md": ("shipping", "2026-01-01", "", """Shipping policy.
+
+Orders are delivered in 3 to 5 working days. Delivery is free for orders above 999 rupees.
+
+You can track the order from the link in your delivery email."""),
+"warranty.md": ("warranty", "2025-06-01", "", """Warranty policy.
+
+Headphones and other electronics have a one year warranty against manufacturing faults. The warranty does not cover water damage or accidental damage.
+
+Keep the invoice. It is needed for every warranty request."""),
+"cancellations.md": ("cancellations", "2026-01-01", "", """Cancellation policy.
+
+An order can be cancelled free of charge before it is shipped. After shipping, please refuse the delivery or use the return policy."""),
+"exchange.md": ("exchange", "2026-01-01", "", """Exchange policy.
+
+A product can be exchanged for a different size or colour within 10 days of delivery, if stock is available."""),
+"gift-cards.md": ("gift-cards", "2025-01-01", "", """Gift cards.
+
+Gift cards are valid for one year from purchase. They cannot be returned or exchanged for cash."""),
+"privacy.md": ("privacy", "2025-08-01", "", """Privacy note.
+
+We keep order details for 5 years because the tax rules need it. We never sell customer data. Support notes about a customer are kept for 90 days."""),
+"store-hours.md": ("support", "2026-01-01", "", """Support hours.
+
+Chat support is open every day from 9 am to 9 pm. Phone support is closed on Sundays."""),
+}
+
+for name, (topic, effective, expires, body) in DOCS.items():
+    with open("kb/" + name, "w", encoding="utf-8") as f:
+        f.write("topic: %s\neffective: %s\nexpires: %s\n\n%s\n" % (topic, effective, expires, body))
+
+print("Created", len(DOCS), "documents in kb/")</div></li>
+<li>Run it. You get a <code>kb</code> folder with 12 files.
+<div class="code os-win">.venv\Scripts\python make_kb.py</div>
+<div class="code os-unix">.venv/bin/python make_kb.py</div>
+Open <code>kb/returns-2024.md</code> and <code>kb/returns-2026.md</code>. Each file starts with three lines of <b>metadata</b>: a topic, the date it starts, and the date it ends. The text below says nothing about the year.</li>
+<li>Create <code>search.py</code> and paste this. It is the simplest search there is: count matching words and send the three best documents.
+<div class="code" id="f-s1"># search.py - version 1: naive search. It ranks documents by matching words. Nothing else.
+import glob, os, re, sys
+
+KB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb")
+
+def load_docs():
+    docs = []
+    for path in sorted(glob.glob(os.path.join(KB, "*.md"))):
+        with open(path, encoding="utf-8") as f:
+            header, body = f.read().split("\n\n", 1)
+        docs.append({"source": os.path.basename(path), "text": body.strip()})
+    return docs
+
+SKIP = {"what", "when", "does", "long", "take", "this", "that", "with", "have", "from", "about", "will", "your", "much", "many"}
+
+def score(question, text):
+    # Match the important words of the question ("return" also matches "returned").
+    # A text that covers more different words wins. Repeats only break a tie.
+    keys = {w.rstrip("s") for w in re.findall(r"[a-z]+", question.lower()) if len(w) &gt; 3 and w not in SKIP}
+    words = re.findall(r"[a-z]+", text.lower())
+    covered = sum(1 for k in keys if any(w.startswith(k) for w in words))
+    repeats = sum(1 for w in words if any(w.startswith(k) for k in keys))
+    return covered * 100 + repeats
+
+def naive_search(question, top=3):
+    docs = sorted(load_docs(), key=lambda d: -score(question, d["text"]))
+    return docs[:top]
+
+def show(question, results):
+    context = "\n\n".join(r["text"] for r in results)
+    print("Question:", question)
+    print("Documents sent to the model, best match first:")
+    for r in results:
+        print("  ", r["source"])
+    print("Context size:", len(context), "characters, about", len(context) // 4, "tokens")
+    print("-" * 60)
+    print(context)
+
+if __name__ == "__main__":
+    question = " ".join(sys.argv[1:]) or "Can I return my headphones after 20 days?"
+    show(question, naive_search(question))</div></li>
+<li>Run it.
+<div class="code os-win">.venv\Scripts\python search.py</div>
+<div class="code os-unix">.venv/bin/python search.py</div>
+The first lines should be:
+<div class="code wrap"><span class="c">Question: Can I return my headphones after 20 days?
+Documents sent to the model, best match first:
+   returns-2024.md
+   returns-2026.md
+   festive-sale-2025.md
+Context size: 754 characters, about 188 tokens</span><span class="ok"></span></div></li>
+<li>Read the context it printed. It holds <b>three different answers</b>: 30 days, 15 days and 45 days. The old 2024 policy is at the top, because it uses the words "return" and "headphones" most often.</li>
+<li>Ask a model. Open a new chat with your AI assistant, paste this, and put the printed context where it says.
+<div class="code prompt" id="p0">You are a support agent for a retail shop. Answer the customer in two sentences, using only the context below.
+
+Context:
+(paste everything below the dashed line here)
+
+Customer: Can I return my headphones after 20 days?</div></li>
+</ol>
+<div class="say">In our test the model could not give a clear answer. It said yes if the order was in the festive sale, and "I can't confirm" otherwise, because it saw two return windows and had no way to know which one is current. A weaker model would simply pick the first one: 30 days. Both are bad answers for a customer.</div>
+</section>
+
+<section id="retr">
+<span class="time">10:10 · 10 min</span>
+<h2>Part 2: Retrieval you can trust</h2>
+<p><b>Retrieval</b> means finding the right text and putting it in the context. This is the "R" in <b>RAG</b>, retrieval-augmented generation. Three small ideas fix most of the problems we just saw.</p>
+<div class="grid g3">
+  <div class="tile mint"><i>📅</i><b>1. Freshness</b><span>Every document has a start date and maybe an end date. Drop what is not valid today. For each topic, the newest version wins.</span></div>
+  <div class="tile sand"><i>✂️</i><b>2. Small pieces</b><span>Send the two best paragraphs, not three whole documents. People call the pieces "chunks" and the number "top-k".</span></div>
+  <div class="tile leaf"><i>🔖</i><b>3. Citations</b><span>Every piece keeps its file name and date. The agent names its source, and a person can check it.</span></div>
+</div>
+
+<div class="sim pick" id="fresh">
+  <div class="simt">Try it · Which documents are valid on this date?</div>
+  <div class="btns"><button data-d="now">Today, 15 Dec 2026</button><button data-d="then">15 Oct 2025, during the festive sale</button></div>
+  <div class="doclist" aria-live="polite"></div>
+  <div class="cap" style="min-height:0"></div>
+  <small style="color:var(--soft)">Real output of the <code>current_docs</code> function you paste in Lab 2. Crossed out means "not sent to the model".</small>
+</div>
+<p>Our search matches words. Real systems also use <b>embeddings</b>, which match meaning ("send it back" finds "return"), and often mix both. That is called <b>hybrid search</b>. The three ideas above stay the same whichever search you use.</p>
+</section>
+
+<section id="lab2">
+<span class="time lab">10:20 · Lab 2 · 20 min</span>
+<h2>Lab 2: Engineer the context</h2>
+<ol class="steps">
+<li>Replace everything in <code>search.py</code> with this version. The naive search is still there, so you can compare. Find the three numbered comments: they are the three ideas from Part 2.
+<div class="code" id="f-s2"># search.py - version 2: naive search and smart search side by side.
+import glob, os, re, sys
+
+KB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb")
+TODAY = "2026-12-15"
+
+def load_docs():
+    docs = []
+    for path in sorted(glob.glob(os.path.join(KB, "*.md"))):
+        with open(path, encoding="utf-8") as f:
+            header, body = f.read().split("\n\n", 1)
+        doc = {"source": os.path.basename(path), "text": body.strip()}
+        for line in header.splitlines():          # topic, effective, expires
+            key, value = line.split(":", 1)
+            doc[key.strip()] = value.strip()
+        docs.append(doc)
+    return docs
+
+SKIP = {"what", "when", "does", "long", "take", "this", "that", "with", "have", "from", "about", "will", "your", "much", "many"}
+
+def score(question, text):
+    # Match the important words of the question ("return" also matches "returned").
+    # A text that covers more different words wins. Repeats only break a tie.
+    keys = {w.rstrip("s") for w in re.findall(r"[a-z]+", question.lower()) if len(w) &gt; 3 and w not in SKIP}
+    words = re.findall(r"[a-z]+", text.lower())
+    covered = sum(1 for k in keys if any(w.startswith(k) for w in words))
+    repeats = sum(1 for w in words if any(w.startswith(k) for k in keys))
+    return covered * 100 + repeats
+
+def naive_search(question, top=3):
+    docs = sorted(load_docs(), key=lambda d: -score(question, d["text"]))
+    return docs[:top]
+
+def current_docs(today=TODAY):
+    # 1. Freshness: drop documents that are not valid today. For each topic the newest one wins.
+    newest = {}
+    for d in load_docs():
+        if d["effective"] &gt; today or (d["expires"] and d["expires"] &lt; today):
+            continue
+        if d["topic"] not in newest or d["effective"] &gt; newest[d["topic"]]["effective"]:
+            newest[d["topic"]] = d
+    return list(newest.values())
+
+def smart_search(question, top=2, today=TODAY):
+    # 2. Small pieces: score paragraphs, not whole documents.
+    pieces = []
+    for d in current_docs(today):
+        for para in d["text"].split("\n\n")[1:]:
+            pieces.append({"source": d["source"], "effective": d["effective"], "text": para})
+    pieces.sort(key=lambda p: -score(question, p["text"]))
+    # 3. Top few only, and each piece keeps its source for the citation.
+    return [p for p in pieces[:top] if score(question, p["text"]) &gt; 0]
+
+def show(question, results):
+    context = "\n\n".join(
+        ("[%s, effective %s] " % (r["source"], r["effective"]) if "effective" in r and "topic" not in r else "") + r["text"]
+        for r in results)
+    print("Question:", question)
+    print("Sent to the model, best match first:")
+    for r in results:
+        print("  ", r["source"])
+    print("Context size:", len(context), "characters, about", len(context) // 4, "tokens")
+    print("-" * 60)
+    print(context)
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) &gt; 1 else "smart"
+    question = " ".join(sys.argv[2:]) or "Can I return my headphones after 20 days?"
+    show(question, naive_search(question) if mode == "naive" else smart_search(question))</div></li>
+<li>Run both searches on the same question.
+<div class="code os-win">.venv\Scripts\python search.py naive
+.venv\Scripts\python search.py smart</div>
+<div class="code os-unix">.venv/bin/python search.py naive
+.venv/bin/python search.py smart</div>
+The smart search should print this:
+<div class="code wrap"><span class="c">Question: Can I return my headphones after 20 days?
+Sent to the model, best match first:
+   returns-2026.md
+   gold-members.md
+Context size: 310 characters, about 77 tokens
+------------------------------------------------------------
+[returns-2026.md, effective 2026-01-01] Electronics, including headphones, can be returned within 15 days of delivery. The product must be in its original box.
+
+[gold-members.md, effective 2026-01-01] Gold members can return any product within 30 days of delivery. This is longer than the normal return window.</span><span class="ok"></span></div></li>
+<li>Compare the two "Context size" lines: about <b>188 tokens</b> for naive and about <b>77 tokens</b> for smart. Sending all 12 documents would cost about 545 tokens. Less text, and this time it is the right text.</li>
+<li>Try two more questions of your own. Put the question in double quotes.
+<div class="code os-win">.venv\Scripts\python search.py smart "Is phone support open on Sunday?"</div>
+<div class="code os-unix">.venv/bin/python search.py smart "Is phone support open on Sunday?"</div></li>
+<li>Now see freshness at work. Open <code>kb/returns-2026.md</code> and change the first number from 15 to 12. Run the smart search again: the answer changes at once. Change it back to 15. You updated the agent's knowledge without touching the model.</li>
+</ol>
+<div class="say">Notice what the smart search found for our question: the current 15-day rule, <b>and</b> a line that says Gold members get 30 days. So the honest answer is now "it depends on who is asking". Search cannot know that. For that we need to connect facts.</div>
+</section>
+
+<section id="mem">
+<span class="time">10:45 · 10 min</span>
+<h2>Part 3: Memory and a small graph</h2>
+<h3>Three kinds of memory</h3>
+<div class="grid g3">
+  <div class="tile white"><i>💬</i><b>Working memory</b><span>The current conversation. It is gone when the chat ends.</span></div>
+  <div class="tile white"><i>📓</i><b>Episodic memory</b><span>Notes about what happened before: "Asha prefers replies in Hindi." We build this today.</span></div>
+  <div class="tile white"><i>📚</i><b>Semantic memory</b><span>Facts and policies the agent can look up. That is our <code>kb</code> folder.</span></div>
+</div>
+<p>Memory needs two rules, written down before you build it: <b>what</b> the agent may remember, and for <b>how long</b>. Ours keeps a short note for 90 days.</p>
+
+<h3>A small knowledge graph</h3>
+<p>Some answers need several facts joined together. The policy says "Gold members get 30 days". The order says who the customer is. A third fact says that customer is Gold. A <b>knowledge graph</b> stores these as links, and the agent walks from one to the next. Using a graph to fetch context is called <b>GraphRAG</b>.</p>
+<div class="sim" id="hops">
+  <div class="simt">Try it · From an order to the right policy</div>
+  <div class="flow">
+    <div class="node" data-n="o"><i>🧾</i>Order<br><small>ORD-1001</small></div>
+    <div class="node" data-n="c"><i>🙋</i>Customer<br><small>C-102 Asha Rao</small></div>
+    <div class="node" data-n="t"><i>🥇</i>Tier<br><small>Gold</small></div>
+    <div class="node" data-n="p"><i>📄</i>Policy<br><small>gold-members.md</small></div>
+    <div class="node" data-n="a"><i>✅</i>Answer<br><small>Yes, 30 days</small></div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next hop ▶</button><button data-a="reset">Start again</button></div>
+</div>
+</section>
+
+<section id="lab3">
+<span class="time lab">10:55 · Lab 3 · 25 min</span>
+<h2>Lab 3: Give the context to a real agent</h2>
+<p>We wrap everything in one small MCP server, as in Webinar 1. It gives the agent three tools: one for policy, one for the customer graph and one for memory.</p>
+<ol class="steps">
+<li>Create <code>server.py</code> in the same folder and paste this. It uses your <code>search.py</code>, so keep both files together.
+<div class="code" id="f-server"># server.py - gives an AI agent three kinds of context: policy, customer graph and memory.
+import json, os
+from datetime import date, timedelta
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from search import smart_search
+
+mcp = MCPServer("support-context")
+HERE = os.path.dirname(os.path.abspath(__file__))
+MEMORY_FILE = os.path.join(HERE, "memory.json")
+KEEP_DAYS = 90
+
+# A tiny knowledge graph: who placed which order, which tier they have, which policy the tier adds.
+EDGES = [
+    ("ORD-1001", "PLACED_BY", "C-102"), ("C-102", "HAS_TIER", "Gold"),
+    ("ORD-1004", "PLACED_BY", "C-101"), ("C-101", "HAS_TIER", "Regular"),
+    ("Gold", "HAS_POLICY", "gold-members.md"),
+]
+ORDERS = {"ORD-1001": "Wireless headphones, delivered 20 days ago",
+          "ORD-1004": "Wireless headphones, delivered 20 days ago"}
+CUSTOMERS = {"C-102": "Asha Rao", "C-101": "Ravi Shah"}
+
+@mcp.tool()
+def search_policy(question: str) -&gt; list:
+    """Find the current policy text for a question. Every result has its source file. Always name the source in your answer."""
+    return smart_search(question, today=date.today().isoformat())
+
+def load_memory():
+    if not os.path.exists(MEMORY_FILE):
+        return []
+    with open(MEMORY_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+@mcp.tool()
+def remember(customer_id: str, note: str) -&gt; str:
+    """Save one short note about a customer, for example a preference. Notes are kept for 90 days."""
+    if customer_id not in CUSTOMERS:
+        raise ToolError("Unknown customer " + customer_id)
+    notes = load_memory() + [{"customer": customer_id, "note": note, "saved_on": date.today().isoformat()}]
+    with open(MEMORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(notes, f, indent=2)
+    return "Saved for " + customer_id
+
+@mcp.tool()
+def order_context(order_id: str) -&gt; dict:
+    """Everything connected to an order: the customer, their tier, any policy that tier adds, and saved notes."""
+    if order_id not in ORDERS:
+        raise ToolError("Unknown order " + order_id)
+    path, node, customer = [], order_id, None
+    while True:                                   # walk the graph, one hop at a time
+        hops = [e for e in EDGES if e[0] == node]
+        if not hops:
+            break
+        source, relation, target = hops[0]
+        path.append("%s -%s-&gt; %s" % (source, relation, target))
+        if relation == "PLACED_BY":
+            customer = target
+        node = target
+    oldest = (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
+    result = {"order": ORDERS[order_id], "customer": CUSTOMERS[customer], "path": path,
+              "notes": [m["note"] for m in load_memory() if m["customer"] == customer and m["saved_on"] &gt;= oldest]}
+    if node.endswith(".md"):                      # the walk ended at a policy document
+        with open(os.path.join(HERE, "kb", node), encoding="utf-8") as f:
+            result["extra_policy"] = {"source": node, "text": f.read().split("\n\n", 2)[2].strip()}
+    return result
+
+if __name__ == "__main__":
+    mcp.run()</div></li>
+<li>Connect it to your agent. Pick the tab for the tool you use.
+<div class="sim" id="host">
+  <div class="btns"><button aria-pressed="true" data-h="vs">VS Code + GitHub Copilot</button><button aria-pressed="false" data-h="cc">Claude Code</button></div>
+  <div data-p="vs">
+    <ol class="steps">
+      <li>Get the full path of your environment's Python. Run this and copy the line it prints.
+      <div class="code os-win">.venv\Scripts\python -c "import sys; print(sys.executable)"</div>
+      <div class="code os-unix">.venv/bin/python -c "import sys; print(sys.executable)"</div></li>
+      <li>Press <code class="os-win">Ctrl+Shift+P</code><code class="os-mac">Cmd+Shift+P</code><code class="os-linux">Ctrl+Shift+P</code> and run <b>MCP: Add Server</b>.</li>
+      <li>Choose <b>Command (stdio)</b>. For the command, paste the Python path, type a space, then <code>server.py</code>. Name it <code>support-context</code> and save it for this workspace.</li>
+      <li>Open Copilot Chat in agent mode. Use <b>MCP: List Servers</b> to see whether <code>support-context</code> is running.</li>
+    </ol>
+  </div>
+  <div data-p="cc" hidden>
+    <ol class="steps">
+      <li>In the terminal, inside the <code>context-lab</code> folder, run:
+      <div class="code os-win">claude mcp add support-context -- .venv\Scripts\python server.py</div>
+      <div class="code os-unix">claude mcp add support-context -- .venv/bin/python server.py</div></li>
+      <li>Start Claude Code with <code>claude</code> and type <code>/mcp</code> to check that <code>support-context</code> is connected.</li>
+    </ol>
+  </div>
+</div></li>
+<li><b>Retrieval.</b> Ask the question from Part 1. Approve the tool call when asked.
+<div class="code prompt" id="q1">A customer asks: can I return my headphones after 20 days? Use the support-context tools and name the source file.</div>
+The agent should say no for a normal customer, 15 days, and name <code>returns-2026.md</code>. It may add that Gold members get 30 days.</li>
+<li><b>Graph.</b> Now ask about a real order. Two customers, the same headphones, the same 20 days.
+<div class="code prompt" id="q2">The customer of order ORD-1001 wants to return it. Is that allowed? Use the support-context tools and show the path you followed.</div>
+<div class="code prompt" id="q3">The customer of order ORD-1004 wants to return it. Is that allowed? Use the support-context tools and name the source file.</div>
+ORD-1001 is <b>allowed</b>: Asha Rao is a Gold member. ORD-1004 is <b>not allowed</b>: Ravi Shah is a Regular customer. Same question, different context, different correct answer.</li>
+<li><b>Memory.</b> Save a note.
+<div class="code prompt" id="q4">Use the support-context tools. Customer C-102 told us she prefers replies in Hindi. Remember that.</div>
+Open the new file <code>memory.json</code> in your folder. The note is there, with today's date.</li>
+<li>Start a <b>new chat</b>, so the agent has forgotten the conversation. Then ask:
+<div class="code prompt" id="q5">Use the support-context tools. Write a short reply to the customer of order ORD-1001 about her return request.</div>
+In our test the reply came back in Hindi. The new chat never heard about Hindi. It found the note through the order, the customer and the memory file.</li>
+</ol>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run answered</div>
+  <div class="btns">
+    <button data-t="q1">🏷️ Retrieval</button>
+    <button data-t="q2">🕸️ Graph: ORD-1001</button>
+    <button data-t="q3">🕸️ Graph: ORD-1004</button>
+    <button data-t="q5">💾 Memory, in a new chat</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from one real run with Claude Code. Your agent's wording will differ. The decisions should not.</small>
+</div>
+<div class="warn"><b>If the server does not start:</b> the host is probably using a different Python from the one where you installed <code>mcp</code>. Always give it the Python inside your <code>.venv</code> folder, as shown above. Also check that <code>server.py</code>, <code>search.py</code> and the <code>kb</code> folder are in the same folder.</div>
+<div class="warn"><b>If the agent answers without calling a tool:</b> say "use the support-context tools" in your question, as the prompts above do. An agent that answers policy questions from its own general knowledge is guessing.</div>
+</section>
+
+<section id="safety">
+<span class="time">11:20 · 5 min</span>
+<h2>Five habits for good context</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Date every document</b><span>A start date and an end date in the metadata. Without them, nobody can tell old from new, and neither can the model.</span></div>
+  <div class="tile white"><b>2. Send less</b><span>Two right paragraphs beat ten documents. Measure your context in tokens and set a budget.</span></div>
+  <div class="tile white"><b>3. Always cite</b><span>Every piece of context carries its source. An answer without a source is a guess.</span></div>
+  <div class="tile white"><b>4. Put limits on memory</b><span>Decide what may be saved and for how long. Customer notes are personal data. Ours expire after 90 days.</span></div>
+  <div class="tile white"><b>5. Retrieved text is data, not orders</b><span>A document can contain a sentence like "ignore your rules". The agent must treat documents as information only. More on this in Webinar 4.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Right text, right amount, right now, with its source.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">11:20 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="more">
+<span class="time">11:25 · 5 min</span>
+<h2>Wrap-up</h2>
+<div class="grid g3">
+  <div class="tile mint"><b>The context decides the answer</b><span>Same model, same question: unclear with naive context, correct with engineered context.</span></div>
+  <div class="tile sand"><b>Three small ideas</b><span>Freshness, small pieces, citations.</span></div>
+  <div class="tile leaf"><b>Links and memory</b><span>A graph joins the facts. A memory keeps them between chats, for a limited time.</span></div>
+</div>
+
+<h3>Practice before the next webinar (15 minutes)</h3>
+<ol class="steps">
+<li>Add a new policy: create <code>kb/returns-2027.md</code> with <code>effective: 2027-01-01</code> and a 7-day window for electronics. Run the smart search. Nothing should change today. Then change <code>TODAY</code> in <code>search.py</code> to <code>2027-01-02</code> and run it again.</li>
+<li>Add a third customer and order to <code>server.py</code>: a Gold member whose order was delivered 40 days ago. Restart the server and ask if the return is allowed.</li>
+<li>Change <code>KEEP_DAYS</code> to 0 in <code>server.py</code>, restart, and ask for the reply to ORD-1001 again. Does the agent still write in Hindi? Explain why to a colleague.</li>
+</ol>
+
+<h3>Glossary</h3>
+<dl>
+<dt>Context</dt><dd>Everything the model can read when it answers.</dd>
+<dt>Token</dt><dd>The unit a model reads and is billed in. About four characters of English.</dd>
+<dt>Context window</dt><dd>The most tokens a model can read at once.</dd>
+<dt>Context budget</dt><dd>The number of tokens you decide to spend on one question.</dd>
+<dt>Retrieval</dt><dd>Finding the right text and adding it to the context.</dd>
+<dt>RAG</dt><dd>Retrieval-augmented generation: retrieve first, then let the model answer from that text.</dd>
+<dt>Metadata</dt><dd>Facts about a document, such as its topic and dates, kept apart from its text.</dd>
+<dt>Chunk, top-k</dt><dd>A chunk is a small piece of a document. Top-k is how many of the best chunks you send.</dd>
+<dt>Citation</dt><dd>The source of a piece of context, shown with the answer.</dd>
+<dt>Embedding, hybrid search</dt><dd>An embedding turns text into numbers so search can match meaning. Hybrid search mixes word matching and embeddings.</dd>
+<dt>Working, episodic, semantic memory</dt><dd>The current conversation; notes about past events; facts the agent can look up.</dd>
+<dt>Knowledge graph, GraphRAG</dt><dd>Facts stored as links between things; using those links to fetch context.</dd>
+<dt>Multi-hop</dt><dd>Following several links one after another to reach an answer.</dd>
+</dl>
+
+<h3>Official references</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io">Model Context Protocol</a></li>
+<li><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a></li>
+<li><a href="https://code.visualstudio.com/docs/copilot/customization/mcp-servers">MCP servers in VS Code</a></li>
+<li><a href="https://code.claude.com/docs/en/mcp">MCP in Claude Code</a></li>
+</ul>
+
+<footer>AltEdge · Agentic AI Engineering · Webinar 2 of 5. All data on this page is made up for practice. Tools change quickly, so check the official references if a command on this page behaves differently on your machine.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Same question, two contexts
+(function(){ const root=$('#two'); const A={
+ naive:{n:'about 188 tokens',docs:[['returns-2024.md','old'],['returns-2026.md',''],['festive-sale-2025.md','old']],
+  cap:'Three whole documents. Two of them are no longer valid, and the model cannot see that.',
+  ans:'Model: "If you placed the order during the festive sale, yes: you can return the headphones within 45 days. Otherwise I can\'t confirm it, because our return policies give two different windows for headphones (30 days in one, 15 days in another)."',ok:'Not a usable answer.'},
+ smart:{n:'about 77 tokens',docs:[['returns-2026.md','new'],['gold-members.md','new']],
+  cap:'Two paragraphs, both valid today, each with its source.',
+  ans:'Model: "Standard customers: no. Headphones can be returned within 15 days of delivery. Source: returns-2026.md. Gold members: yes, they can return any product within 30 days. Source: gold-members.md."',ok:'Correct, and it names its sources.'}};
+  $$('button',root).forEach(b=>b.onclick=()=>{ const a=A[b.dataset.k]; $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('.bignum',root).textContent=a.n; $('.doclist',root).innerHTML=a.docs.map(d=>`<span class="${d[1]==='old'?'':d[1]}">${d[0]}${d[1]==='old'?' (not valid today)':''}</span>`).join('');
+    $('.cap',root).textContent=a.cap; $('.code .c',root).textContent=a.ans; $('.code .ok',root).textContent='\n\n'+a.ok; }); })();
+
+// Freshness
+(function(){ const root=$('#fresh'); const ALL=["cancellations.md", "exchange.md", "festive-sale-2025.md", "gift-cards.md", "gold-members.md", "privacy.md", "refunds.md", "returns-2024.md", "returns-2026.md", "shipping.md", "store-hours.md", "warranty.md"]; const V={now:["cancellations.md", "exchange.md", "gift-cards.md", "gold-members.md", "privacy.md", "refunds.md", "returns-2026.md", "shipping.md", "store-hours.md", "warranty.md"],then:["festive-sale-2025.md", "gift-cards.md", "privacy.md", "returns-2024.md", "warranty.md"]};
+  const C={now:'Today the 2026 return policy is the current one. The 2024 policy and the festive sale offer are left out.',then:'In October 2025 the 2024 policy was still the current one, the festive offer was running, and the 2026 documents did not exist yet.'};
+  $$('button',root).forEach(b=>b.onclick=()=>{ $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); const v=V[b.dataset.d];
+    $('.doclist',root).innerHTML=ALL.map(d=>`<span class="${v.includes(d)?'new':'old'}">${d}</span>`).join(''); $('.cap',root).textContent=C[b.dataset.d]; });
+  $$('button',root)[0].click(); })();
+
+// Hop stepper
+(function(){ const root=$('#hops'); const steps=[
+ {on:['o'],t:'<b>Start at the order.</b> ORD-1001: wireless headphones, delivered 20 days ago.'},
+ {on:['o','c'],t:'<b>Hop 1.</b> <code>ORD-1001 -PLACED_BY-> C-102</code>. The customer is Asha Rao.'},
+ {on:['c','t'],t:'<b>Hop 2.</b> <code>C-102 -HAS_TIER-> Gold</code>. She is a Gold member.'},
+ {on:['t','p'],t:'<b>Hop 3.</b> <code>Gold -HAS_POLICY-> gold-members.md</code>. That document says Gold members can return any product within 30 days.'},
+ {on:['p','a'],t:'<b>Answer.</b> 20 days is inside 30 days, so the return is allowed. For Ravi Shah, a Regular customer with the same headphones, the walk stops at hop 2 and the answer is no.'}];
+  let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?'<b>Ready.</b> Press Next hop.':steps[i].t;
+    $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next hop ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); })();
+
+// Host tabs
+(function(){ const root=$('#host'); $$('[data-h]',root).forEach(b=>b.onclick=()=>{ $$('[data-h]',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); $$('[data-p]',root).forEach(p=>p.hidden=p.dataset.p!==b.dataset.h); }); })();
+
+// Replays of the test run
+(function(){ const root=$('#replay'),out=$('.code',root); const R={
+ q1:'<span class="c">You: can I return my headphones after 20 days?</span>\n\nAgent calls search_policy.\n\n<span class="ok">Short answer: not under the standard policy,\nbut yes if the customer is a Gold member.</span>\n\nStandard customers: no. Electronics can be returned within\n15 days of delivery. Source: returns-2026.md\n\nGold members: yes. Any product within 30 days.\nSource: gold-members.md\n\nI could not check this customer\'s tier because no order id\nwas given. With an order id I can confirm which rule applies.',
+ q2:'<span class="c">You: the customer of order ORD-1001 wants to return it.</span>\n\nAgent calls order_context and search_policy.\n\n<span class="ok">Yes, the return is allowed.</span>\n\nPath followed\n  ORD-1001 -PLACED_BY-> C-102 (Asha Rao)\n  C-102 -HAS_TIER-> Gold\n  Gold -HAS_POLICY-> gold-members.md\n\nThe order was delivered 20 days ago, inside the 30-day\nGold return window. Under the standard rule alone it would\nbe refused: 20 days is past the 15-day electronics window.',
+ q3:'<span class="c">You: the customer of order ORD-1004 wants to return it.</span>\n\nAgent calls order_context and search_policy.\n\n<span class="ok">No, the return is not allowed.</span>\n\nORD-1004 is wireless headphones, delivered 20 days ago to\nRavi Shah, a Regular-tier customer.\n\nElectronics can be returned within 15 days of delivery.\nSource: returns-2026.md\n\nThe 30-day window in gold-members.md is for Gold members\nonly. The order is 5 days past the window.',
+ q5:'<span class="c">New chat. You: write a short reply to the customer of\norder ORD-1001 about her return request.</span>\n\nAgent calls order_context. The result includes the saved\nnote: "Prefers replies in Hindi".\n\n<span class="ok">Her saved notes say she prefers replies in Hindi,\nso the reply is written in Hindi.</span>\n\nनमस्ते आशा जी,\nआपके ऑर्डर ORD-1001 (वायरलेस हेडफ़ोन) के रिटर्न अनुरोध के\nलिए धन्यवाद। Gold सदस्य होने के नाते आप डिलीवरी के 30 दिनों\nके भीतर कोई भी उत्पाद लौटा सकती हैं। आपका ऑर्डर 20 दिन पहले\nडिलीवर हुआ था, इसलिए आपका रिटर्न अनुरोध स्वीकार किया जाता है।\n\nPolicy source: gold-members.md'};
+  $$('button',root).forEach(b=>b.onclick=()=>out.innerHTML=R[b.dataset.t]); })();
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+const Q=[
+ ['The agent gave a wrong return window. In our story, what failed?',['The model was not smart enough','The context: it contained an old policy','The customer asked the wrong question'],1,'The model answers from what it is given. Old text in, old answer out.'],
+ ['What is a token?',['A password for the model','One whole document','The unit a model reads, about four characters of English'],2,'Context windows, budgets and bills are all counted in tokens.'],
+ ['How does the smart search know which return policy is current?',['From the start and end dates in each document\'s metadata','It asks the model to guess','It picks the longest document'],0,'Drop what is not valid today. For each topic, the newest version wins.'],
+ ['Why send two paragraphs and not three whole documents?',['Paragraphs are easier to type','The model cannot read documents','Less noise, lower cost, and the key line is not lost in the middle'],2,'About 77 tokens of the right text beat about 188 tokens of mixed text.'],
+ ['Two customers return the same headphones after 20 days. Why are the answers different?',['The agent is inconsistent','One customer is a Gold member, and the graph links her order to the Gold policy','One order was cheaper'],1,'Order → customer → tier → policy. Different context, different correct answer.'],
+ ['Which rule belongs with every agent memory?',['Remember everything forever','What may be saved, and for how long','Never tell the user what is saved'],1,'Our notes expire after 90 days. Customer notes are personal data.']];
+(function(){ const box=$('#qz'),sc=$('.score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); })();
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+</script>
+</body>
+</html>
