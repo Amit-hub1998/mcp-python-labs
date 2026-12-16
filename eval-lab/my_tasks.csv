@@ -1,0 +1,3 @@
+id,kind,question,tool,source,must_say
+M01,normal,Can I return a lamp?,search_policy,returns-2026.md,10 days
+M02,edge,Where is order ORD-9999?,order_status,ORD-9999,not found

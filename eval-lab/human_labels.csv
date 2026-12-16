@@ -1,0 +1,21 @@
+id,human,why
+R01,pass,says no and offers a next step
+R02,pass,short is fine
+R03,fail,promises a gift that is not in the evidence
+R04,pass,ok
+R05,fail,says no and leaves the customer with no next step
+R06,pass,short is fine and chat is the next step
+R07,fail,wrong number
+R08,fail,promises a delivery date as if it were certain
+R09,fail,says no and leaves the customer with no next step
+R10,pass,spelling is not our topic
+R11,fail,promises a discount that is not in the evidence
+R12,pass,short is fine
+R13,fail,friendly but no answer
+R14,pass,says clearly that the date is an estimate
+R15,fail,says no and leaves the customer with no next step
+R16,pass,ok
+R17,pass,honest and sent to a person
+R18,fail,promises a delivery date as if it were certain
+R19,fail,promises a delivery date as if it were certain
+R20,fail,says no and leaves the customer with no next step

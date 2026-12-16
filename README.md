@@ -1,13 +1,14 @@
 # MCP Python Labs
 
-Hands-on labs for a two-day Agentic AI webinar series. Each day has its own self-contained [Model Context Protocol](https://modelcontextprotocol.io) server written in Python, which you can connect to Claude Code or any other MCP client, plus an HTML study guide you open in a browser.
+Hands-on labs for a three-day Agentic AI webinar series. Each day has its own self-contained Python lab and an HTML study guide you open in a browser. Days 1 and 2 build [Model Context Protocol](https://modelcontextprotocol.io) servers you can connect to Claude Code or any other MCP client. Day 3 evaluates an agent.
 
 | Day | Topic | Lab folder | Study guide |
 |-----|-------|------------|-------------|
 | **Day 1** | MCP and agent-to-agent | [`orders-lab/`](orders-lab/) | [`AltEdge_Agentic_AI_Webinar_1.html`](AltEdge_Agentic_AI_Webinar_1.html) |
 | **Day 2** | Context engineering | [`context-lab/`](context-lab/) | [`AltEdge_Agentic_AI_Webinar_2.html`](AltEdge_Agentic_AI_Webinar_2.html) |
+| **Day 3** | Agent evals and LLM-as-judge | [`eval-lab/`](eval-lab/) | [`AltEdge_Agentic_AI_Webinar_3.html`](AltEdge_Agentic_AI_Webinar_3.html) |
 
-The two labs are independent. Each has its own virtual environment, and neither imports from the other. All the data is made up.
+The labs are independent. None imports from another, and the two MCP labs each have their own virtual environment. All the data is made up.
 
 ---
 
@@ -63,9 +64,43 @@ Smart search drops documents that have expired or been replaced, scores single p
 
 ---
 
-## Setup (both days)
+## Day 3: `eval-lab`, agent evals and LLM-as-judge
 
-Run these commands from inside the lab folder (shown for Windows PowerShell):
+**Topic:** Agent evals and LLM-as-judge · **Study guide:** `AltEdge_Agentic_AI_Webinar_3.html`
+
+The lab tests a support agent the way you would test a real one: run it on a task set, check each trace, and gate the release on the pass rate. Simple rules stand in for the model, so it is free, needs no API key or MCP SDK, and gives everyone in the class the same result. It uses only the Python standard library.
+
+Files:
+- `agent.py`: the support agent in three versions. Each version picks a tool (`search_policy`, `order_status` or `handoff`), then answers.
+- `run_eval.py`: runs a task CSV through one version and checks each trace for the right tool, the right source, and the required answer text, in that order. It writes the traces to `traces/<version>.jsonl` and applies a **release gate of 87.5%** (35 of 40 tasks).
+- `tasks.csv` has 40 tasks (normal, edge and attack), `holdout.csv` has 10 unseen tasks, and `my_tasks.csv` is a place for your own tasks.
+- `agreement.py`, `RUBRIC.md`, `replies.csv`, `human_labels.csv`, `judge_1.csv`, `judge_2.csv`: check whether an AI judge's verdicts on 20 replies can be trusted, by comparing them with a human's labels.
+
+Run these from inside `eval-lab/`:
+
+```powershell
+cd eval-lab
+python run_eval.py v1                 # 29/40, gate CLOSED: uses expired policies, picks the wrong tool
+python run_eval.py v2                 # 37/40, gate open: two fixes, but breaks T25-T27
+python run_eval.py v3                 # 40/40, gate open
+python run_eval.py compare v1 v2      # what got fixed and what broke
+python run_eval.py show v1 T01        # the full trace of one task
+python run_eval.py v3 holdout.csv     # 8/10 on unseen tasks: did v3 overfit?
+python run_eval.py v3 my_tasks.csv    # your own tasks
+
+python agreement.py judge_1.csv       # 65% agreement with the human: don't trust it yet
+python agreement.py judge_2.csv       # 95% agreement: trust it for this kind of reply
+```
+
+A run overwrites its file in `traces/`. The committed traces are exactly what these commands produce.
+
+**Note:** Day 3 has its own built-in policies, where the 2026 return window for electronics is **15 days**. That differs from Day 2's `context-lab`, which uses **9 days**. The labs don't share data, so neither is wrong, but keep it in mind if a learner compares them.
+
+---
+
+## Setup
+
+Days 1 and 2 each need a virtual environment. Run these commands from inside the lab folder (shown for Windows PowerShell):
 
 ```powershell
 cd orders-lab            # Day 1  (or: cd context-lab for Day 2)
@@ -73,11 +108,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`.
+The MCP labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`. Day 3 needs no setup beyond Python itself.
 
 ## Connecting to an MCP client
 
-Each lab has a `.mcp.json` that starts the server over stdio:
+The two MCP labs (Days 1 and 2) each have a `.mcp.json` that starts the server over stdio:
 
 | Day | Server name | Config |
 |-----|-------------|--------|
