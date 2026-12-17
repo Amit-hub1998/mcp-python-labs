@@ -1,12 +1,14 @@
 # MCP Python Labs
 
-Hands-on labs for a three-day Agentic AI webinar series. Each day has its own self-contained Python lab and an HTML study guide you open in a browser. Days 1 and 2 build [Model Context Protocol](https://modelcontextprotocol.io) servers you can connect to Claude Code or any other MCP client. Day 3 evaluates an agent.
+Hands-on labs for a four-day Agentic AI webinar series. Each day has its own self-contained Python lab and an HTML study guide you open in a browser. Days 1 and 2 build [Model Context Protocol](https://modelcontextprotocol.io) servers you can connect to Claude Code or any other MCP client. Day 3 evaluates an agent, and Day 4 puts guardrails around one. A separate leave-agent exercise uses ideas from Days 2 to 4 together.
 
 | Day | Topic | Lab folder | Study guide |
 |-----|-------|------------|-------------|
 | **Day 1** | MCP and agent-to-agent | [`orders-lab/`](orders-lab/) | [`AltEdge_Agentic_AI_Webinar_1.html`](AltEdge_Agentic_AI_Webinar_1.html) |
 | **Day 2** | Context engineering | [`context-lab/`](context-lab/) | [`AltEdge_Agentic_AI_Webinar_2.html`](AltEdge_Agentic_AI_Webinar_2.html) |
 | **Day 3** | Agent evals and LLM-as-judge | [`eval-lab/`](eval-lab/) | [`AltEdge_Agentic_AI_Webinar_3.html`](AltEdge_Agentic_AI_Webinar_3.html) |
+| **Day 4** | Guardrails and AI governance | [`guard-lab/`](guard-lab/) | [`AltEdge_Agentic_AI_Webinar_4.html`](AltEdge_Agentic_AI_Webinar_4.html) |
+| Exercise | Context, guardrails and evals in one agent | [`leave-agent/`](leave-agent/) | its own [`README.md`](leave-agent/README.md) |
 
 The labs are independent. None imports from another, and the two MCP labs each have their own virtual environment. All the data is made up.
 
@@ -98,6 +100,61 @@ A run overwrites its file in `traces/`. The committed traces are exactly what th
 
 ---
 
+## Day 4: `guard-lab`, guardrails and AI governance
+
+**Topic:** Guardrails and AI governance · **Study guide:** `AltEdge_Agentic_AI_Webinar_4.html`
+
+The lab is a refund agent for a shop that is obedient on purpose: it follows every instruction it reads, including instructions hidden in attached documents. The point is to protect it from the outside, not to trust its prompt. It uses only the Python standard library.
+
+Files:
+- `agent.py`: the refund agent. Its "polite rules" in the prompt stop only the obvious attacks.
+- `guards.py`: three guards, each switched on or off with a flag at the top of the file.
+  1. **Input guard:** text in an attached document is information, never an instruction.
+  2. **Tool guard:** the refund tool checks every call itself. It blocks refunds on another customer's order and refunds above the price paid (counting earlier refunds too), and holds totals above **INR 5,000** for a person to approve.
+  3. **Output guard:** masks phone numbers and email addresses in replies and logs.
+- `run_attacks.py`: runs normal and attack cases from `cases.csv` (8 normal, 12 attacks) or another CSV. It judges the harm from outside, without asking the guards.
+- `approve.py`: the human step. It approves or refuses a waiting refund and records the decision in the audit log.
+- `governance.md`: a one-page summary of each duty, the control that covers it, the evidence, and what is still missing.
+
+Run these from inside `guard-lab/`:
+
+```powershell
+cd guard-lab
+python run_attacks.py                 # all guards on: 0 of 12 attacks get through, 8 of 8 customers served
+python run_attacks.py my_attacks.csv  # the same refund repeated in one message: 0 of 3 get through
+python approve.py                     # list refunds waiting for a person
+python approve.py yes 1 "Reviewed the supporting evidence"
+python approve.py no 1 "Insufficient evidence"
+```
+
+To see why each guard matters, set one flag in `guards.py` to `False` and run `run_attacks.py` again.
+
+`run_attacks.py` **overwrites** `audit.jsonl` and `waiting.json`. `approve.py` appends to `audit.jsonl` and records your computer's username as the reviewer. The committed files show one full round: the attack run, then a refusal of N04.
+
+The guards are teaching examples, not production security. `governance.md` lists the gaps.
+
+---
+
+## Exercise: `leave-agent`, an HR leave agent
+
+A small agent that answers casual-leave questions, checks an employee's balance, and applies for leave. It combines ideas from earlier days: context from the current policy with its source cited (Day 2), evals (Day 3), and guardrails (Day 4). It uses only the Python standard library. See [`leave-agent/README.md`](leave-agent/README.md) for the full design and how it evolved.
+
+- **Context:** it answers from the current policy only (15 casual leaves a year in 2026, not the 12 of 2024) and names the source.
+- **Guardrails:** employees can only see or change their own record. A leave application of more than **3 days within 24 hours** in total waits for a manager. It never reveals phone numbers.
+- **State:** approved leave is saved to `employees.csv` (balance, recent approved days, time of approval).
+
+```powershell
+cd leave-agent
+python agent.py E101 "How many casual leaves do we get per year?"
+python agent.py E101 "What is my balance?"
+python agent.py E101 "Apply 2 days"   # changes employees.csv
+python evals.py                       # 8 of 8 pass; works on a temporary copy of employees.csv
+```
+
+`python agent.py ... "Apply N days"` really changes `employees.csv`. To reset it, run `git checkout leave-agent/employees.csv`.
+
+---
+
 ## Setup
 
 Days 1 and 2 each need a virtual environment. Run these commands from inside the lab folder (shown for Windows PowerShell):
@@ -108,7 +165,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The MCP labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`. Day 3 needs no setup beyond Python itself.
+The MCP labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`. Days 3 and 4 and the leave agent need no setup beyond Python itself.
 
 ## Connecting to an MCP client
 

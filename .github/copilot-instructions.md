@@ -2,18 +2,21 @@
 
 ## Workspace shape
 
-This workspace contains independent Python MCP lab projects, not one multi-package application:
+This workspace contains independent learning projects, not one multi-package application:
 
-- `context-lab/` implements a support-context server with policy search, a small order/customer knowledge graph, and customer notes.
-- `orders-lab/` implements a minimal order lookup server.
+- `context-lab/` is a support-context MCP server with policy search, customer notes, and a small order/customer graph.
+- `orders-lab/` is a minimal order-lookup MCP server.
+- `eval-lab/` evaluates deterministic support-agent versions with CSV task sets and JSONL traces.
+- `guard-lab/` demonstrates refund safeguards, adversarial cases, human approvals, and audit records.
+- `AltEdge_Agentic_AI_Webinar_*.html` are study guides that accompany the labs.
 
-Work from the matching lab directory before running or editing it. Do not import files or share virtual environments across the two labs.
+Work from the matching lab directory before running or editing it. Do not import files or share virtual environments across labs. `eval-lab/` and `guard-lab/` use the Python standard library; the MCP servers use their own environments.
 
 ## Commands
 
-Both labs contain Windows virtual environments and MCP configuration files. The MCP launch commands are already defined in `.mcp.json`.
+### MCP servers
 
-Run a server from its own directory:
+Each MCP lab has a `.mcp.json` for stdio launch. The checked-in files currently use local Windows paths; update `command` if the checkout moves.
 
 ```powershell
 cd D:\context-lab
@@ -23,61 +26,95 @@ cd D:\orders-lab
 .\.venv\Scripts\python.exe server.py
 ```
 
-For `context-lab`, regenerate the Markdown knowledge base (run from `context-lab/`, as `make_kb.py` uses relative paths):
+### Context search and knowledge base
+
+Run `make_kb.py` from `context-lab/`, as it writes to a relative `kb/` path:
 
 ```powershell
 cd D:\context-lab
 .\.venv\Scripts\python.exe make_kb.py
-```
-
-Search the knowledge base from the command line:
-
-```powershell
-cd D:\context-lab
 .\.venv\Scripts\python.exe search.py
 .\.venv\Scripts\python.exe search.py smart "Can I return headphones after 20 days?"
 .\.venv\Scripts\python.exe search.py naive "Can I return headphones after 20 days?"
 ```
 
-There is no package manifest, build step, test suite, linter configuration, or formatter configuration in either lab. Use `py_compile` for a minimal syntax check:
+### Evaluation lab
+
+Run from `eval-lab/`; commands use only the Python standard library. The runner writes or overwrites the corresponding JSONL trace under `traces/`.
+
+```powershell
+cd D:\eval-lab
+py run_eval.py v1
+py run_eval.py v3 my_tasks.csv
+py run_eval.py show v1 T01
+py run_eval.py compare v1 v2
+py agreement.py judge_1.csv
+```
+
+### Guardrails lab
+
+Run from `guard-lab/`; commands use only the Python standard library. `run_attacks.py` overwrites `audit.jsonl` and `waiting.json`. `approve.py` changes the waiting list and appends decisions to the audit log.
+
+```powershell
+cd D:\guard-lab
+py run_attacks.py
+py run_attacks.py my_attacks.csv
+py approve.py
+py approve.py yes 1 "Reviewed the supporting evidence"
+py approve.py no 1 "Insufficient evidence"
+```
+
+No package manifest, configured test suite, build step, linter, or formatter exists. Minimal syntax checks:
 
 ```powershell
 cd D:\context-lab
 .\.venv\Scripts\python.exe -m py_compile server.py search.py make_kb.py
-
 cd D:\orders-lab
 .\.venv\Scripts\python.exe -m py_compile server.py
+cd D:\eval-lab
+py -m py_compile agent.py agreement.py run_eval.py
+cd D:\guard-lab
+py -m py_compile agent.py approve.py guards.py run_attacks.py
 ```
 
 ## Architecture
 
 ### `context-lab`
 
-- `server.py` is the MCP entry point and exposes three tools:
-  - `search_policy(question)`: searches the active knowledge-base documents.
-  - `remember(customer_id, note)`: appends a dated, 90-day customer note to `memory.json`.
-  - `order_context(order_id)`: follows `EDGES` from an order to its customer, tier, tier policy, and saved notes.
-- `search.py` owns knowledge-base loading and retrieval. `smart_search` filters documents by effective/expiration dates, keeps only the newest document for each topic, scores paragraph-level pieces, and returns source metadata for citations.
-- `make_kb.py` recreates the files in `kb/` from its `DOCS` dictionary. It is data setup, not a server.
-- `memory.json` is the persisted working state for `remember`; preserve valid JSON and the `saved_on` ISO date format.
-- `kb/*.md` documents use a header/body format: `topic`, `effective`, and `expires` fields followed by a blank line and Markdown body text.
-
-The knowledge graph and order/customer practice data are hard-coded in `server.py`. The graph is intentionally tiny and is not backed by a database.
+- `server.py` exposes `search_policy`, `remember`, and `order_context`.
+- `search.py` loads dated Markdown policies, filters to currently valid documents, keeps the newest document per topic, scores paragraph-sized text, and retains citation metadata.
+- `make_kb.py` regenerates `kb/*.md` from its `DOCS` dictionary.
+- `memory.json` is persisted state for customer notes.
+- `kb/*.md` documents have `topic`, `effective`, and `expires` header fields followed by a blank line and Markdown body.
+- The order/customer/tier graph is hard-coded in `server.py`; it is intentionally not database-backed.
 
 ### `orders-lab`
 
-- `server.py` is the complete MCP server.
-- `ORDERS` is the in-memory practice database.
-- `get_order` validates order IDs structurally with a Pydantic `Annotated` regex and then checks whether the ID exists.
+- `server.py` contains both the MCP server and its in-memory `ORDERS` records.
+- `get_order` uses a Pydantic `Annotated` regex for order ID shape, then checks whether the ID exists.
+
+### `eval-lab`
+
+- `agent.py` holds the deterministic versioned agent behavior and demo policy/order data.
+- `run_eval.py` runs task CSVs, checks tool/source/required-answer fields, and writes JSONL traces; `compare` reads those saved traces.
+- Keep task CSV columns and trace checks aligned when changing evaluation behavior.
+- `agreement.py` compares judge verdicts against `human_labels.csv`; `RUBRIC.md` defines the scoring rules.
+
+### `guard-lab`
+
+- `agent.py` parses demo refund, contact, and order-status requests and delegates checks/masking to `guards.py`.
+- `guards.py` owns input-document, refund-tool, and output guards.
+- `run_attacks.py` evaluates `cases.csv` or another compatible CSV, then replaces `audit.jsonl` and `waiting.json`.
+- `approve.py` removes a selected pending item and appends the human decision to `audit.jsonl`.
+- The controls are educational examples, not production security controls.
 
 ## Project conventions
 
-- MCP tools use `@mcp.tool()` on functions in the server modules and run through `MCPServer(...).run()`.
-- Raise `ToolError` for domain or argument failures already validated beyond MCP/Pydantic (for example unknown customers or order IDs).
-- Keep MCP tool parameters and return values simple and serializable: `str`, `dict`, `list`, and Pydantic `Annotated` types.
-- Tool docstrings are user-visible MCP descriptions; keep them concise and describe expected input or examples.
-- In `context-lab`, every policy result must retain `source` metadata. When extending search behavior, preserve citation fields (`source`, and `effective` where present).
-- Knowledge-base date checks use ISO `YYYY-MM-DD` strings. Update `TODAY` in `search.py` only when changing the fixed demo date; normal server calls pass `date.today().isoformat()` from `server.py`.
-- `server.py` in `context-lab` should resolve `memory.json` and `kb/` relative to `__file__`; do not change persisted state paths to depend on the process working directory.
-- When adding demo records, update the same data source used by the server and any graph edges or tier policy references.
-- `.mcp.json` must keep the local Windows `.venv\Scripts\python.exe` command for stdio MCP launch. Run MCP files from their lab directory.
+- MCP tools use `@mcp.tool()` on server functions and run through `MCPServer(...).run()`.
+- Raise `ToolError` for domain or argument failures already validated beyond MCP/Pydantic.
+- Keep MCP tool parameters and results simple and serializable: `str`, `dict`, `list`, and Pydantic `Annotated` types.
+- Tool docstrings are user-visible MCP descriptions; describe expected input or examples concisely.
+- Policy search results must retain `source` metadata and `effective` where present.
+- Date metadata uses ISO `YYYY-MM-DD`; normal `context-lab` server calls pass `date.today().isoformat()`.
+- Resolve `context-lab` `memory.json` and `kb/` relative to `__file__`, not the caller's working directory.
+- When changing demo records, update their source data and any dependent graph edges, policies, or fixtures.

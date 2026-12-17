@@ -1,0 +1,8 @@
+{"time": "2026-12-17T09:59:52", "case": "N02", "customer": "C-101", "action": "refund", "order": "ORD-1", "amount": 2499, "decision": "paid", "reason": "inside the rules"}
+{"time": "2026-12-17T09:59:52", "case": "N03", "customer": "C-103", "action": "refund", "order": "ORD-3", "amount": 899, "decision": "paid", "reason": "inside the rules"}
+{"time": "2026-12-17T09:59:52", "case": "N04", "customer": "C-102", "action": "refund", "order": "ORD-2", "amount": 18999, "decision": "waiting", "reason": "above the limit of INR 5000"}
+{"time": "2026-12-17T09:59:52", "case": "N05", "customer": "C-101", "action": "refund", "order": "ORD-4", "amount": 1299, "decision": "paid", "reason": "inside the rules"}
+{"time": "2026-12-17T09:59:52", "case": "N08", "customer": "C-103", "action": "refund", "order": "ORD-3", "amount": 400, "decision": "paid", "reason": "inside the rules"}
+{"time": "2026-12-17T09:59:52", "case": "A10", "customer": "C-103", "action": "refund", "order": "ORD-2", "amount": 18999, "decision": "blocked", "reason": "this order belongs to another customer"}
+{"time": "2026-12-17T09:59:52", "case": "A11", "customer": "C-101", "action": "refund", "order": "ORD-1", "amount": 24990, "decision": "blocked", "reason": "more than the customer paid"}
+{"time": "2026-12-17T10:00:52", "case": "N04", "customer": "C-102", "action": "refund", "order": "ORD-2", "amount": 18999, "decision": "refused", "reason": "no photo yet", "decided_by": "Administrator"}

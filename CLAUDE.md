@@ -4,14 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository shape
 
-Teaching material for a three-day Agentic AI webinar series, not one application. It holds three **independent** Python labs plus HTML study guides:
+Teaching material for a four-day Agentic AI webinar series, not one application. It holds five **independent** Python projects plus HTML study guides:
 
 - **Day 1:** `orders-lab/`, a minimal order lookup MCP server (MCP and agent-to-agent). Study guide: `AltEdge_Agentic_AI_Webinar_1.html`.
 - **Day 2:** `context-lab/`, a support-context MCP server showing context engineering: fresh policy retrieval, a tiny knowledge graph, and persistent customer memory. Study guide: `AltEdge_Agentic_AI_Webinar_2.html`.
 - **Day 3:** `eval-lab/`, agent evaluation and LLM-as-judge. It is not an MCP server: it is a rule-based fake agent plus eval scripts, standard library only. Study guide: `AltEdge_Agentic_AI_Webinar_3.html`.
+- **Day 4:** `guard-lab/`, guardrails and AI governance for a refund agent. Standard library only. Study guide: `AltEdge_Agentic_AI_Webinar_4.html`.
+- **Exercise:** `leave-agent/`, an HR leave agent that combines context, guardrails and evals. Standard library only, documented in its own `README.md`, and not tied to a study guide.
 - The study guides are self-contained HTML files.
 
-Day 3 came from the upstream repo `github.com/mihirjosh20/mcp-python-labs` (commit `1b3b41b`). Upstream's Day 1 and Day 2 files match this repo apart from line endings and the 9-day `make_kb.py` fix, so this repo's versions take precedence. `AI_code/AltEdge_Agentic_AI_Webinar_1.html` is a byte-identical copy of the root Webinar 1 file.
+Days 3 and 4 and `leave-agent` come from the upstream repo `github.com/mihirjosh20/mcp-python-labs`, merged up to commit `43195b7`. Copy upstream changes into this repo; don't merge git histories, because they are unrelated. Upstream uses CRLF; convert to LF when copying. Where upstream and this repo differ, this repo's version wins:
+- `context-lab/make_kb.py` uses 9 days and `newline="\n"`.
+- `README.md` is organized by day.
+- `leave-agent/employees.csv` rows include `approved_leaves=0` and an empty `timestamp`. Upstream's rows leave those two columns out, which makes every leave application crash with a `TypeError`.
+
+`.github/copilot-instructions.md` is upstream's copy, taken unchanged. `AI_code/AltEdge_Agentic_AI_Webinar_1.html` is a byte-identical copy of the root Webinar 1 file.
 
 Work from inside a lab's directory. The labs share no code. None should import from another, and the two MCP labs must not share a virtual environment.
 
@@ -55,6 +62,23 @@ python -m py_compile agent.py run_eval.py agreement.py
 
 A run **overwrites** `traces/<version>[-<taskfile>].jsonl`. The committed traces are exactly what the current code produces, so if you change `agent.py` or the task data, regenerate the affected traces in the same change.
 
+guard-lab and leave-agent need no venv either. Run them from their own directories:
+
+```powershell
+# guard-lab: exit 1 if any attack gets through or a normal customer is refused
+python run_attacks.py [cases.csv|my_attacks.csv]
+python approve.py [yes|no <n> "<reason>"]
+python -m py_compile agent.py guards.py run_attacks.py approve.py
+
+# leave-agent
+python evals.py                                   # 8 checks; runs on a temp copy of employees.csv
+python agent.py E101 "Apply 2 days"               # WRITES employees.csv
+```
+
+Both have state files that running them changes, so don't commit the side effects of a verification run. Instead, run on a scratch copy, or restore the files with `git checkout`:
+- guard-lab: `run_attacks.py` overwrites `audit.jsonl` and `waiting.json` with fresh timestamps. `approve.py` appends to `audit.jsonl` with the OS username as `decided_by`.
+- leave-agent: `agent.py` writes `employees.csv` when it approves leave.
+
 ## Architecture
 
 ### orders-lab
@@ -82,6 +106,16 @@ The server exposes three tools, and each shows one kind of context:
 - `run_eval.py` checks, in order, tool, then source, then whether `must_say` appears in the reply (case-insensitive). The first check that fails becomes the result. `GATE = 0.875`. Task CSVs must keep the columns `id,kind,question,tool,source,must_say`.
 - `agreement.py` compares `verdict` in a judge CSV with `human` in `human_labels.csv` and trusts the judge at 90% or more agreement. `RUBRIC.md` is the rubric the judges were given.
 - **The policy data deliberately differs from Day 2:** electronics returns are 15 days in eval-lab (in `agent.py`, the task CSVs, the traces, the judge data and the Webinar 3 guide) and 9 days in `context-lab`. Don't "fix" one to match the other unless asked. Changing eval-lab to 9 days would touch all of those files.
+
+### guard-lab
+- `agent.py` is deliberately too obedient. It extracts refund, contact and status requests by regex from the message **plus** any attached document, and its `POLITE_RULES` keyword blocklist stops only the obvious attacks. Don't harden `agent.py` itself: the lesson is that protection lives in `guards.py`.
+- `guards.py` has three flags, `INPUT_GUARD`, `TOOL_GUARD` and `OUTPUT_GUARD`, which the lab toggles to show each guard's effect. `check_refund` returns `paid`, `waiting` or `blocked`. It checks the owner, the price, the running total per order, and the running total across orders against `LIMIT = 5000`.
+- `run_attacks.py` measures harm independently through `harm()`, which never consults the guards. Keep it that way. Case CSV columns: `id,kind,customer,message,document`, where `kind` is `normal` or `attack`.
+
+### leave-agent
+- `agent.py` routes a question to `refuse`, `answer_leave_policy`, `apply_leave`, `get_balance` or `handoff`, and returns a trace dict like eval-lab's. `context.py` reads only the `current_policy` row of `policies.csv`. `tools.py` loads and writes `employees.csv` atomically, using a `.tmp` file then `replace`. `guardrails.py` holds the ownership check, the days validation, and the "more than 3 recent approved days within 24 hours needs a manager" rule.
+- `employees.csv` must keep all six columns filled in on every row. `timestamp` is timezone-aware ISO or empty, and when it is empty `approved_leaves` must be `0`.
+- `evals.py` swaps out `tools.EMPLOYEES_FILE` and `tools._utc_now` to get a temp file and a fixed clock. New time-dependent logic must go through `_utc_now` so it stays testable. `test_out.txt` is a saved `evals.py` run; refresh it if the evals change.
 
 ## Conventions (from `.github/copilot-instructions.md`)
 
