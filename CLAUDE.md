@@ -4,19 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository shape
 
-Teaching material for a four-day Agentic AI webinar series, not one application. It holds five **independent** Python projects plus HTML study guides:
+Teaching material for a five-day Agentic AI webinar series, not one application. It holds six **independent** Python projects plus HTML study guides:
 
 - **Day 1:** `orders-lab/`, a minimal order lookup MCP server (MCP and agent-to-agent). Study guide: `AltEdge_Agentic_AI_Webinar_1.html`.
 - **Day 2:** `context-lab/`, a support-context MCP server showing context engineering: fresh policy retrieval, a tiny knowledge graph, and persistent customer memory. Study guide: `AltEdge_Agentic_AI_Webinar_2.html`.
 - **Day 3:** `eval-lab/`, agent evaluation and LLM-as-judge. It is not an MCP server: it is a rule-based fake agent plus eval scripts, standard library only. Study guide: `AltEdge_Agentic_AI_Webinar_3.html`.
 - **Day 4:** `guard-lab/`, guardrails and AI governance for a refund agent. Standard library only. Study guide: `AltEdge_Agentic_AI_Webinar_4.html`.
+- **Day 5:** `cost-lab/`, inference economics and AI FinOps: model-routing cost and quality, budgets, and spend anomalies, all on synthetic data. Standard library only. Study guide: `AltEdge_Agentic_AI_Webinar_5.html`.
 - **Exercise:** `leave-agent/`, an HR leave agent that combines context, guardrails and evals. Standard library only, documented in its own `README.md`, and not tied to a study guide.
 - The study guides are self-contained HTML files.
 
-Days 3 and 4 and `leave-agent` come from the upstream repo `github.com/mihirjosh20/mcp-python-labs`, merged up to commit `43195b7`. Copy upstream changes into this repo; don't merge git histories, because they are unrelated. Upstream uses CRLF; convert to LF when copying. Where upstream and this repo differ, this repo's version wins:
+Days 3–5 and `leave-agent` come from the upstream repo `github.com/mihirjosh20/mcp-python-labs`, merged up to commit `c5d869e`. Copy upstream changes into this repo; don't merge git histories, because they are unrelated. Upstream uses CRLF; convert to LF when copying. After the merge, a CR-insensitive diff against upstream should show only these deliberate differences, where this repo's version wins:
 - `context-lab/make_kb.py` uses 9 days and `newline="\n"`.
 - `README.md` is organized by day.
-- `leave-agent/employees.csv` rows include `approved_leaves=0` and an empty `timestamp`. Upstream's rows leave those two columns out, which makes every leave application crash with a `TypeError`.
+- `leave-agent/test_out.txt` is a current 8/8 run; upstream's is a stale 6/6 run.
 
 `.github/copilot-instructions.md` is upstream's copy, taken unchanged. `AI_code/AltEdge_Agentic_AI_Webinar_1.html` is a byte-identical copy of the root Webinar 1 file.
 
@@ -73,6 +74,12 @@ python -m py_compile agent.py guards.py run_attacks.py approve.py
 # leave-agent
 python evals.py                                   # 8 checks; runs on a temp copy of employees.csv
 python agent.py E101 "Apply 2 days"               # WRITES employees.csv
+
+# cost-lab
+python cost.py [compare | router=all_large|all_small|by_length|by_topic cache=true|false max_doc_tokens=N]   # exit 1 below the 37/40 quality gate
+python budget.py                                  # exit 1 when it raises an alert, which the committed data always does
+python make_usage.py                              # rewrites usage.csv and calendar.txt, deterministically
+python -m py_compile cost.py budget.py make_usage.py
 ```
 
 Both have state files that running them changes, so don't commit the side effects of a verification run. Instead, run on a scratch copy, or restore the files with `git checkout`:
@@ -116,6 +123,12 @@ The server exposes three tools, and each shows one kind of context:
 - `agent.py` routes a question to `refuse`, `answer_leave_policy`, `apply_leave`, `get_balance` or `handoff`, and returns a trace dict like eval-lab's. `context.py` reads only the `current_policy` row of `policies.csv`. `tools.py` loads and writes `employees.csv` atomically, using a `.tmp` file then `replace`. `guardrails.py` holds the ownership check, the days validation, and the "more than 3 recent approved days within 24 hours needs a manager" rule.
 - `employees.csv` must keep all six columns filled in on every row. `timestamp` is timezone-aware ISO or empty, and when it is empty `approved_leaves` must be `0`.
 - `evals.py` swaps out `tools.EMPLOYEES_FILE` and `tools._utc_now` to get a temp file and a fixed clock. New time-dependent logic must go through `_utc_now` so it stays testable. `test_out.txt` is a saved `evals.py` run; refresh it if the evals change.
+
+### cost-lab
+- `cost.py` reads `models.json`, `settings.json` and `tasks.csv` relative to the **cwd**, so run it from `cost-lab/`. For each task, `choose_model` picks `small` or `large` by router. Document tokens are capped at `max_doc_tokens`. A task counts as right only if the cap kept at least `needed_doc_tokens` **and** `<model>_is_right == "yes"`. Caching multiplies the fixed 1,000 instruction tokens by `cached_input` (0.10). "Full" cost adds `fix_a_wrong_answer` (INR 50) for each wrong answer. `GATE = 37`. Command-line `key=value` arguments override only keys that already exist in `settings.json`.
+- `budget.py` has its own hard-coded `BUDGET` per team, `TODAY = 17` and `DAYS = 31`. It forecasts with a straight-line extrapolation. It raises an alert for any day above 1.8 × the team's median day.
+- `make_usage.py` uses `random.seed(18)`. Its prices (0.14 and 1.40 INR per 1,000 tokens, input and output mixed) are separate from `models.json`. It plants two spikes: a sales surge on 12-10, which `calendar.txt` explains, and 640 large-model repeats of RET-16-014 on 12-16. Regenerating it reproduces the committed `usage.csv` exactly.
+- `cost_report.md` is a written summary whose figures match `cost.py` and `budget.py` output. If you change prices, tasks or usage, update it too. One small slip is upstream's: INR 4,920.41 is the cost of all 641 RET-16-014 calls, not of the 640 large ones alone (INR 4,920.10).
 
 ## Conventions (from `.github/copilot-instructions.md`)
 

@@ -1,0 +1,7 @@
+{
+  "note": "Prices are made up for the class, in INR per 1000 tokens. Real prices change often.",
+  "small": {"input": 0.10, "output": 0.50, "seconds_to_start": 0.4, "tokens_per_second": 200},
+  "large": {"input": 1.00, "output": 5.00, "seconds_to_start": 1.2, "tokens_per_second": 80},
+  "cached_input": 0.10,
+  "fix_a_wrong_answer": 50
+}

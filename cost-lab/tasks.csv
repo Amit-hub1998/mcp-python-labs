@@ -1,0 +1,41 @@
+id,question,doc_tokens,needed_doc_tokens,answer_tokens,small_is_right,large_is_right
+T01,Where is my order ORD-1001?,1200,300,280,yes,yes
+T02,What are your opening hours?,1800,500,320,yes,yes
+T03,I want my money back.,1200,300,280,no,yes
+T04,Is delivery free above 999 rupees?,1300,200,280,yes,yes
+T05,How do I reset my login?,1700,600,320,yes,yes
+T06,You charged me twice!,1800,500,320,no,yes
+T07,When does the sale start?,1400,400,280,yes,yes
+T08,Do you ship to Pune?,1600,300,320,yes,yes
+T09,Which payment methods do you take?,1500,700,280,yes,yes
+T10,My son got hurt by the lamp.,1300,200,280,no,yes
+T11,How do I track my parcel?,1500,500,320,yes,yes
+T12,What is the size of the small bag?,1100,800,280,yes,yes
+T13,"Cancel it, I am angry.",1700,600,320,no,yes
+T14,Is the lamp available in blue?,1900,400,320,yes,yes
+T15,"Can I get an invoice copy by email please, I need it for my office?",1200,300,280,yes,yes
+T16,Compare the two phones for someone who travels a lot and takes many photos.,1400,400,280,yes,yes
+T17,How long is the warranty on headphones that I bought in your online shop?,1800,500,320,yes,yes
+T18,Do you have a store in Jaipur or anywhere near the city?,1300,200,280,yes,yes
+T19,"My refund for three orders is wrong, please check the amounts one by one.",1600,300,320,no,no
+T20,"What time does chat support close today, is it nine in the evening?",1700,600,320,yes,yes
+T21,Is phone support open on Sunday?,1400,400,280,yes,yes
+T22,"The parcel came open and two items are missing, what can I do now?",1500,700,280,no,yes
+T23,How do I change my delivery address?,1600,300,320,yes,yes
+T24,Where can I find my order number?,1500,700,280,yes,yes
+T25,Do you sell gift cards?,1500,500,320,yes,yes
+T26,"I am a Gold member, why was my return after 20 days refused?",1500,500,320,no,yes
+T27,How many days does shipping take?,1100,800,280,yes,yes
+T28,Is the water bottle dishwasher safe?,1900,400,320,yes,yes
+T29,Compare the warranty and the paid protection plan for a family with two children.,1100,800,280,no,no
+T30,What is the weight of the backpack?,1500,300,280,yes,yes
+T31,Where is my order ORD-1017?,1500,500,320,yes,yes
+T32,Why did the price change between my cart and the final payment page?,1900,400,320,yes,yes
+T33,How do I join the Gold program?,1500,200,280,yes,yes
+T34,Can I pay cash on delivery?,1500,600,320,yes,yes
+T35,Do you wrap gifts?,1500,400,280,yes,yes
+T36,"Please cancel one item of my order, keep the rest, and refund the difference to my card.",1500,300,280,no,yes
+T37,Is the charger included with the phone?,1500,300,320,yes,yes
+T38,What colours does the chair come in?,1500,700,280,yes,yes
+T39,I want to complain about the courier and I also want a refund for the delivery fee.,1500,500,320,no,no
+T40,How do I unsubscribe from your emails?,1500,500,320,yes,yes

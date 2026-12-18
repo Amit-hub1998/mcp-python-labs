@@ -1,0 +1,5 @@
+{
+  "router": "by_topic",
+  "cache": true,
+  "max_doc_tokens": 800
+}

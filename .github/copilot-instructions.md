@@ -8,9 +8,11 @@ This workspace contains independent learning projects, not one multi-package app
 - `orders-lab/` is a minimal order-lookup MCP server.
 - `eval-lab/` evaluates deterministic support-agent versions with CSV task sets and JSONL traces.
 - `guard-lab/` demonstrates refund safeguards, adversarial cases, human approvals, and audit records.
+- `leave-agent/` demonstrates policy lookup, employee leave balances, approval thresholds, and regression evaluations.
+- `cost-lab/` compares model-routing costs and analyzes synthetic usage against budgets.
 - `AltEdge_Agentic_AI_Webinar_*.html` are study guides that accompany the labs.
 
-Work from the matching lab directory before running or editing it. Do not import files or share virtual environments across labs. `eval-lab/` and `guard-lab/` use the Python standard library; the MCP servers use their own environments.
+Work from the matching lab directory before running or editing it. Do not import files or share virtual environments across labs. `eval-lab/`, `guard-lab/`, `leave-agent/`, and `cost-lab/` use the Python standard library; the MCP servers use their own environments.
 
 ## Commands
 
@@ -64,6 +66,30 @@ py approve.py yes 1 "Reviewed the supporting evidence"
 py approve.py no 1 "Insufficient evidence"
 ```
 
+### Leave agent
+
+Run from `leave-agent/`. Approved requests update `employees.csv`; `evals.py` uses a temporary copy and restores the original file.
+
+```powershell
+cd D:\leave-agent
+py agent.py E101 "What is my balance?"
+py agent.py E101 "Apply 2 days"
+py evals.py
+```
+
+### Cost lab
+
+Run from `cost-lab/`. Prices and usage are synthetic. `make_usage.py` overwrites `usage.csv` and `calendar.txt`; `budget.py` reads `usage.csv` and may exit with status 1 when it reports anomaly alerts.
+
+```powershell
+cd D:\cost-lab
+py cost.py
+py cost.py compare
+py cost.py router=by_topic cache=true max_doc_tokens=800
+py make_usage.py
+py budget.py
+```
+
 No package manifest, configured test suite, build step, linter, or formatter exists. Minimal syntax checks:
 
 ```powershell
@@ -75,6 +101,10 @@ cd D:\eval-lab
 py -m py_compile agent.py agreement.py run_eval.py
 cd D:\guard-lab
 py -m py_compile agent.py approve.py guards.py run_attacks.py
+cd D:\leave-agent
+py -m py_compile agent.py context.py evals.py guardrails.py tools.py
+cd D:\cost-lab
+py -m py_compile budget.py cost.py make_usage.py
 ```
 
 ## Architecture
@@ -107,6 +137,18 @@ py -m py_compile agent.py approve.py guards.py run_attacks.py
 - `run_attacks.py` evaluates `cases.csv` or another compatible CSV, then replaces `audit.jsonl` and `waiting.json`.
 - `approve.py` removes a selected pending item and appends the human decision to `audit.jsonl`.
 - The controls are educational examples, not production security controls.
+
+### `leave-agent`
+
+- `agent.py` routes leave-policy, balance, and application requests to helpers in `context.py` and `tools.py`.
+- `tools.py` reads and updates `employees.csv`; `guardrails.py` validates leave amounts and applies the rolling 24-hour manager-review threshold.
+- `evals.py` tests policy answers, ownership, balance changes, and the 24-hour boundary using a temporary employee CSV. Keep CSV headers aligned with the fields consumed by `tools.py`.
+
+### `cost-lab`
+
+- `cost.py` evaluates routing strategies against `tasks.csv`, prices in `models.json`, and defaults in `settings.json`; the prices and task outcomes are synthetic.
+- `make_usage.py` generates `usage.csv` and `calendar.txt`; `budget.py` reports budget forecasts and daily usage anomalies from the generated CSV.
+- Keep synthetic usage schemas and cost calculations aligned when changing generators or reports.
 
 ## Project conventions
 

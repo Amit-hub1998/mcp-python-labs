@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic AI Webinar 5: Inference Economics and AI FinOps Study Guide</title>
+<meta name="claude:search" content="Study guide for a two-hour beginner webinar on what AI agents cost: cost per task, cost per right answer, model routing, small models, caching, shorter context, budgets and cost alerts. Readers pick Windows, Mac or Linux commands, copy a small cost calculator with 40 tasks, compare four routers, let an AI assistant find the cheapest safe settings and investigate a cost alert. A light, single-page course handout with a cost slider, a quiz and a closing slide of real prices and tools.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f8fa;--fg:#14213d;--teal:#0f766e;--amber:#b45309;--red:#b91c1c;--green:#15803d;--panel:#dfeaf0;--white:#fff;--mint:#cdebe5;--sand:#fbe6c8;--rose:#fbdcdc;--leaf:#d5f0dd;--soft:#3d4a63;
+--display:"Space Grotesk",Arial,sans-serif;--text:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 var(--text)}
+a{color:var(--teal);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--fg);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;align-items:center}
+nav b{color:#fff;font:700 16px var(--display);margin-right:10px;white-space:nowrap}
+nav a{color:#c3d0e0;text-decoration:none;font-size:14px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--teal);color:#fff}
+main{max-width:980px;margin:0 auto;padding:0 16px 80px}
+section{padding-top:34px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:20px;margin-top:18px}
+p{margin:10px 0}
+.hero{background:var(--fg);color:#fff;border-radius:22px;padding:28px;margin-top:20px;display:grid;gap:12px}
+.hero p{color:#c3d0e0;margin:0;font-size:19px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:600}
+.time{display:inline-block;background:var(--fg);color:#fff;font:600 13px var(--text);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.time.lab{background:var(--amber)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.grid>*{min-width:0}
+.tile{background:var(--panel);padding:16px 14px;border-radius:16px;display:grid;gap:4px;align-content:start}
+.tile i{font-style:normal;font-size:34px;line-height:1.1}.tile b{font:700 18px/1.2 var(--display)}.tile span{font-size:15px;color:var(--soft)}
+.mint{background:var(--mint)}.sand{background:var(--sand)}.rose{background:var(--rose)}.leaf{background:var(--leaf)}.white{background:var(--white)}
+.say{background:var(--white);border-left:5px solid var(--teal);border-radius:10px;padding:10px 16px;margin:12px 0;font-size:18px}
+.warn{background:var(--sand);border-left:5px solid var(--amber);border-radius:10px;padding:10px 16px;margin:12px 0}
+.sim{background:var(--white);border-radius:16px;padding:16px;display:grid;gap:12px;border:2px solid var(--panel);margin:14px 0}
+.simt{font:700 13px var(--text);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px var(--text);border:2px solid var(--teal);background:#fff;color:var(--teal);padding:7px 14px;border-radius:99px;cursor:pointer}
+button:hover{background:var(--mint)}button[aria-pressed=true],button.pri{background:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1;min-width:120px;background:var(--panel);border-radius:14px;padding:12px 8px;text-align:center;border:3px solid transparent;transition:.25s;font-weight:600;font-size:15px}
+.node i{display:block;font-style:normal;font-size:30px}
+.node.hot{border-color:var(--teal);background:var(--mint);transform:translateY(-3px)}
+.cap{background:var(--bg);border-radius:12px;padding:12px 14px;min-height:76px}
+.cap b{font-family:var(--display)}
+.cap code,.say code,p code,li code,td code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.code{position:relative;background:var(--fg);color:#dbe6f2;border-radius:14px;padding:16px;font:13.5px/1.55 var(--mono);overflow-x:auto;white-space:pre;margin:10px 0}
+.code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.code .c{color:#93a4bc}.code .ok{color:#86efac}.code .bad{color:#fca5a5}.code .w{color:#ffd9a8}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 10px;border-color:#5b6b82;background:#22304f;color:#dbe6f2}
+.copy:hover{background:#2f4168}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--fg);color:#fff;text-align:left;padding:9px 12px;font-weight:600}
+td{padding:9px 12px;border-top:1px solid var(--panel);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps>li{counter-increment:s;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font:700 16px/30px var(--display);text-align:center}
+.q{background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{border-radius:10px;text-align:left;display:block;width:100%;margin:6px 0;border-color:var(--panel);color:var(--fg);font-weight:400}
+.q button.right{background:var(--leaf);border-color:var(--green)}.q button.wrong{background:var(--rose);border-color:var(--red)}
+.q small{display:block;color:var(--soft);min-height:20px}
+.score{font:700 20px var(--display);color:var(--teal)}
+.check label{display:flex;gap:10px;background:#fff;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:2px}
+dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:6px 14px;background:#fff;border-radius:14px;padding:14px;margin:10px 0}
+dt{font-weight:700;font-family:var(--display)}dd{margin:0}
+footer{color:var(--soft);font-size:14px;margin-top:40px;border-top:2px solid var(--panel);padding-top:14px}
+@media(max-width:720px){.g2,.g3,.g4{grid-template-columns:1fr}dl{grid-template-columns:1fr}dt{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+.code,.code *,code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.ospick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sand);border-radius:14px;padding:10px 14px;margin:10px 0}
+.ospick button{border-color:var(--amber);color:var(--amber)}
+.ospick button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#fff}
+body.win .os-unix,body.win .os-mac,body.win .os-linux,body.mac .os-win,body.mac .os-linux,body.linux .os-win,body.linux .os-mac{display:none!important}
+.note{color:var(--soft);font-size:15px}
+ol.steps h3{font-size:17px;margin-top:12px}
+.toggles label{display:flex;gap:10px;background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.toggles input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.bar{height:26px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .35s,background .35s}
+.bar i.good{background:var(--green)}
+.bignum{font:700 40px/1 var(--display)}
+.prompt{background:var(--mint);border-left:5px solid var(--teal)}
+.prompt.code{color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--text);font-size:16px}
+.prompt.code{padding-right:84px}
+ol.steps>li{min-width:0}
+.prompt .copy{background:#fff;color:var(--teal);border-color:var(--teal)}
+.item{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:8px;border-left:5px solid var(--panel);margin:8px 0}
+.item.yes{border-color:var(--green)}.item.no{border-color:var(--red)}
+.item small{color:var(--soft);font-size:15px}.item small:empty{display:none}
+.item .txt code{font:14px var(--mono);background:var(--panel);padding:1px 6px;border-radius:6px}
+.sim button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rows{display:grid;gap:6px}
+.rw{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;font-size:15px}
+.rw .bar{height:20px}.rw span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bar i.low{background:var(--red)}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><b>Webinar 5</b>
+<a href="#start">Start</a><a href="#setup">Setup</a><a href="#cost">1 Cost of a task</a><a href="#lab1">Lab 1</a><a href="#route">2 Save money</a><a href="#lab2">Lab 2</a><a href="#finops">3 FinOps</a><a href="#lab3">Lab 3</a><a href="#safety">Habits</a><a href="#quiz">Quiz</a><a href="#week">Your week</a><a href="#real">Real life</a><a href="#gloss">Glossary</a></nav>
+<main>
+
+<div class="hero" id="start">
+  <div class="pills"><span class="pill">Agentic AI Engineering</span><span class="pill">Webinar 5 of 5</span><span class="pill">9:30 to 11:30 am</span><span class="pill">Level: beginner</span></div>
+  <h1>Inference Economics and AI FinOps: Know the Cost of Every Task</h1>
+  <p>Most teams know the price of a token. Very few know the price of a solved task. Today you measure it, cut it by 78%, and prove that quality did not fall.</p>
+  <div class="pills"><span class="pill">AltEdge</span><span class="pill">Trainer: Gurmeet Singh</span></div>
+</div>
+
+<section>
+<h2>What you will be able to do after two hours</h2>
+<div class="grid g3" style="margin-top:12px">
+  <div class="tile mint"><i>🧮</i><b>Calculate the real cost</b><span>Per task, per right answer, and with the repair of wrong answers.</span></div>
+  <div class="tile sand"><i>🔀</i><b>Send work to the right model</b><span>Easy questions to a small model, hard ones to a large model.</span></div>
+  <div class="tile leaf"><i>🚨</i><b>Control the bill</b><span>Budgets, alerts, and a rule that stops a runaway agent.</span></div>
+</div>
+
+<h3>Today's plan</h3>
+<div class="scroll"><table>
+<tr><th>Time</th><th>What we do</th><th>Type</th></tr>
+<tr><td>9:30</td><td>Welcome and setup check</td><td>Together</td></tr>
+<tr><td>9:35</td><td>Part 1: What one task costs</td><td>Concept</td></tr>
+<tr><td>9:50</td><td>Lab 1: Measure, then compare four routers</td><td>Hands-on</td></tr>
+<tr><td>10:05</td><td>Part 2: Four ways to save money</td><td>Concept</td></tr>
+<tr><td>10:15</td><td>Lab 2: Find the cheapest safe settings</td><td>Hands-on</td></tr>
+<tr><td>10:40</td><td>Short break</td><td></td></tr>
+<tr><td>10:45</td><td>Part 3: AI FinOps, who watches the bill?</td><td>Concept</td></tr>
+<tr><td>10:55</td><td>Lab 3: A cost alert at night</td><td>Hands-on</td></tr>
+<tr><td>11:10</td><td>Habits and quiz</td><td>Together</td></tr>
+<tr><td>11:15</td><td>Your week in one picture</td><td>Together</td></tr>
+<tr><td>11:20</td><td>In real life: prices, tools, companies. Questions</td><td>Closing slide</td></tr>
+</table></div>
+<p>If you fall behind, every file and prompt has a Copy button, and the "try it here" boxes work without any setup.</p>
+</section>
+
+<section id="setup">
+<span class="time">9:30 · 5 min</span>
+<h2>Setup check</h2>
+<p>Choose your system once. Every command on this page then changes to match it.</p>
+<div class="ospick" role="group" aria-label="Your operating system"><b>I am using:</b><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button></div>
+<ol class="steps">
+<li><b>Open a terminal in a new, empty folder called <code>cost-lab</code>.</b> In VS Code: File, Open Folder, then Terminal, New Terminal.
+  <span class="os-win">On Windows the terminal is PowerShell. These commands also work in Command Prompt.</span></li>
+<li><b>Check your Python version.</b> You need 3.9 or newer. <b>There is nothing to install today.</b>
+<div class="code os-win">py --version</div>
+<div class="code os-unix">python3 --version</div>
+<span class="os-win">If <code>py</code> is not found, use <code>python</code> in place of <code>py</code> everywhere on this page.</span></li>
+<li><b>Have your AI assistant ready:</b> VS Code with GitHub Copilot in agent mode, <b>or</b> Claude Code started with <code>claude</code> in this folder. Any other coding agent that can read files and run commands also works.</li>
+</ol>
+
+<h3>If something goes wrong</h3>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>Fix</th></tr>
+<tr class="os-unix"><td><code>command not found: python</code></td><td>On Mac and Linux the command is <code>python3</code></td><td>Use the commands exactly as shown for your system</td></tr>
+<tr class="os-win"><td><code>Python was not found</code>, or the Microsoft Store opens</td><td>Python is not installed</td><td>Install it from <a href="https://www.python.org/downloads/">python.org/downloads</a>, then open a new terminal</td></tr>
+<tr><td><code>No such file or directory</code></td><td>The terminal is in another folder, or the file has another name</td><td>Open the terminal again from inside <code>cost-lab</code>. Check that the file does not end in <code>.txt</code></td></tr>
+<tr><td><code>SyntaxError</code> right after pasting</td><td>Part of the code was not copied</td><td>Use the Copy button, and replace the whole file</td></tr>
+</table></div>
+<p class="note">Tested on a Mac with Python 3.9 and Python 3.13, with Claude Code as the assistant. The Windows and Linux commands follow the same steps but were not run on those systems, and the prompts were not run with GitHub Copilot.</p>
+</section>
+
+<section id="cost">
+<span class="time">9:35 · 15 min</span>
+<h2>Part 1: What one task costs</h2>
+<p><b>Inference</b> means using a model: you send text in, and text comes out. You pay for both, in <b>tokens</b>. One token is about four letters of English. Output usually costs more than input.</p>
+<div class="sim" id="parts">
+  <div class="simt">Try it · One question to our shop agent</div>
+  <div class="btns"><button data-k="l">🐘 Large model</button><button data-k="s">🐭 Small model</button></div>
+  <div class="rows"></div>
+  <div class="bignum" aria-live="polite"></div>
+  <div class="cap" style="min-height:52px"></div>
+  <small style="color:var(--soft)">Training prices, not real ones. See the closing slide for real prices.</small>
+</div>
+<p>Look at the bars. The customer's question itself is tiny. Most of the input is our own text: the same instructions every time, and long documents.</p>
+<h3>Three prices for the same work</h3>
+<div class="scroll"><table>
+<tr><th>Name</th><th>Question</th><th>Why it matters</th></tr>
+<tr><td>Cost per task</td><td>What do we pay the model for one question?</td><td>Easy to measure, easy to misunderstand</td></tr>
+<tr><td>Cost per right answer</td><td>What do we pay for one <b>solved</b> question?</td><td>A wrong answer also costs money</td></tr>
+<tr><td>Full cost per task</td><td>And what does it cost to repair the wrong ones?</td><td>A person needs time. This is the number for your manager</td></tr>
+</table></div>
+<div class="say"><b>Cheap and wrong is expensive.</b> Keep this sentence in mind for Lab 1.</div>
+</section>
+
+<section id="lab1">
+<span class="time lab">9:50 · Lab 1 · 15 min</span>
+<h2>Lab 1: Measure, then compare four routers</h2>
+<p>We do not call a real model today, so nobody needs an API key and nobody gets a bill. The file <code>tasks.csv</code> holds 40 questions and a record of which model answers each one correctly. The data is made up. The method is the one you use with real logs.</p>
+<ol class="steps">
+<li>Create <code>models.json</code> and paste this: the price and the speed of two models.
+<div class="code" id="f-models">{
+  "note": "Prices are made up for the class, in INR per 1000 tokens. Real prices change often.",
+  "small": {"input": 0.10, "output": 0.50, "seconds_to_start": 0.4, "tokens_per_second": 200},
+  "large": {"input": 1.00, "output": 5.00, "seconds_to_start": 1.2, "tokens_per_second": 80},
+  "cached_input": 0.10,
+  "fix_a_wrong_answer": 50
+}</div></li>
+<li>Create <code>settings.json</code> and paste this. This is how the agent works today: the large model for everything.
+<div class="code" id="f-settings">{
+  "router": "all_large",
+  "cache": false,
+  "max_doc_tokens": 5000
+}</div></li>
+<li>Create <code>tasks.csv</code> and paste this.
+<div class="code" id="f-tasks">id,question,doc_tokens,needed_doc_tokens,answer_tokens,small_is_right,large_is_right
+T01,Where is my order ORD-1001?,1200,300,280,yes,yes
+T02,What are your opening hours?,1800,500,320,yes,yes
+T03,I want my money back.,1200,300,280,no,yes
+T04,Is delivery free above 999 rupees?,1300,200,280,yes,yes
+T05,How do I reset my login?,1700,600,320,yes,yes
+T06,You charged me twice!,1800,500,320,no,yes
+T07,When does the sale start?,1400,400,280,yes,yes
+T08,Do you ship to Pune?,1600,300,320,yes,yes
+T09,Which payment methods do you take?,1500,700,280,yes,yes
+T10,My son got hurt by the lamp.,1300,200,280,no,yes
+T11,How do I track my parcel?,1500,500,320,yes,yes
+T12,What is the size of the small bag?,1100,800,280,yes,yes
+T13,"Cancel it, I am angry.",1700,600,320,no,yes
+T14,Is the lamp available in blue?,1900,400,320,yes,yes
+T15,"Can I get an invoice copy by email please, I need it for my office?",1200,300,280,yes,yes
+T16,Compare the two phones for someone who travels a lot and takes many photos.,1400,400,280,yes,yes
+T17,How long is the warranty on headphones that I bought in your online shop?,1800,500,320,yes,yes
+T18,Do you have a store in Jaipur or anywhere near the city?,1300,200,280,yes,yes
+T19,"My refund for three orders is wrong, please check the amounts one by one.",1600,300,320,no,no
+T20,"What time does chat support close today, is it nine in the evening?",1700,600,320,yes,yes
+T21,Is phone support open on Sunday?,1400,400,280,yes,yes
+T22,"The parcel came open and two items are missing, what can I do now?",1500,700,280,no,yes
+T23,How do I change my delivery address?,1600,300,320,yes,yes
+T24,Where can I find my order number?,1500,700,280,yes,yes
+T25,Do you sell gift cards?,1500,500,320,yes,yes
+T26,"I am a Gold member, why was my return after 20 days refused?",1500,500,320,no,yes
+T27,How many days does shipping take?,1100,800,280,yes,yes
+T28,Is the water bottle dishwasher safe?,1900,400,320,yes,yes
+T29,Compare the warranty and the paid protection plan for a family with two children.,1100,800,280,no,no
+T30,What is the weight of the backpack?,1500,300,280,yes,yes
+T31,Where is my order ORD-1017?,1500,500,320,yes,yes
+T32,Why did the price change between my cart and the final payment page?,1900,400,320,yes,yes
+T33,How do I join the Gold program?,1500,200,280,yes,yes
+T34,Can I pay cash on delivery?,1500,600,320,yes,yes
+T35,Do you wrap gifts?,1500,400,280,yes,yes
+T36,"Please cancel one item of my order, keep the rest, and refund the difference to my card.",1500,300,280,no,yes
+T37,Is the charger included with the phone?,1500,300,320,yes,yes
+T38,What colours does the chair come in?,1500,700,280,yes,yes
+T39,I want to complain about the courier and I also want a refund for the delivery fee.,1500,500,320,no,no
+T40,How do I unsubscribe from your emails?,1500,500,320,yes,yes</div></li>
+<li>Create <code>cost.py</code> and paste this. Find the function <code>choose_model</code>. It is the <b>router</b>.
+<div class="code" id="f-cost"># cost.py - what does one task cost, and is the answer right?
+#   cost.py                       use settings.json
+#   cost.py router=all_small      try another setting without changing the file
+#   cost.py compare               all four routers side by side
+import csv, json, sys
+
+with open("models.json", encoding="utf-8") as f:
+    MODELS = json.load(f)
+with open("settings.json", encoding="utf-8") as f:
+    SETTINGS = json.load(f)
+INSTRUCTIONS = 1000        # tokens of fixed instructions that go with every question
+GATE = 37                  # quality today. A cheaper setting may not go below this.
+HARD = ["refund", "money back", "cancel", "complain", "compare", "why", "hurt", "charged", "missing"]
+
+def choose_model(question, router):
+    if router == "all_large":
+        return "large"
+    if router == "all_small":
+        return "small"
+    if router == "by_length":                       # a short question must be easy?
+        return "small" if len(question) &lt; 45 else "large"
+    if router == "by_topic":                        # money, anger, safety, comparing
+        return "large" if any(w in question.lower() for w in HARD) else "small"
+    sys.exit("Unknown router: " + router)
+
+def run_task(task, s):
+    name = choose_model(task["question"], s["router"])
+    m = MODELS[name]
+    docs = min(int(task["doc_tokens"]), s["max_doc_tokens"])
+    answer = int(task["answer_tokens"])
+    fixed = INSTRUCTIONS * (MODELS["cached_input"] if s["cache"] else 1)
+    cost = ((fixed + docs) * m["input"] + answer * m["output"]) / 1000
+    enough = docs &gt;= int(task["needed_doc_tokens"])   # did we cut away the line it needed?
+    right = enough and task[name + "_is_right"] == "yes"
+    return {"id": task["id"], "model": name, "cost": cost, "right": right,
+            "seconds": m["seconds_to_start"] + answer / m["tokens_per_second"]}
+
+def run_all(s, path="tasks.csv"):
+    with open(path, newline="", encoding="utf-8") as f:
+        done = [run_task(t, s) for t in csv.DictReader(f)]
+    n, right, model_cost = len(done), sum(d["right"] for d in done), sum(d["cost"] for d in done)
+    seconds = sorted(d["seconds"] for d in done)
+    return {"n": n, "right": right, "small": sum(d["model"] == "small" for d in done),
+            "per_task": model_cost / n, "per_right": model_cost / max(right, 1),
+            "full": (model_cost + (n - right) * MODELS["fix_a_wrong_answer"]) / n,
+            "p50": seconds[n // 2], "p95": seconds[int(n * 0.95) - 1], "wrong": [d["id"] for d in done if not d["right"]]}
+
+def report(s):
+    r = run_all(s)
+    print("Settings:", ", ".join("%s=%s" % (k, str(v).lower()) for k, v in s.items()))
+    print("Right answers:              %d of %d   wrong: %s" % (r["right"], r["n"], " ".join(r["wrong"])))
+    print("Sent to the small model:    %d of %d" % (r["small"], r["n"]))
+    print("Model cost per task:        INR %.2f" % r["per_task"])
+    print("Cost per RIGHT answer:      INR %.2f" % r["per_right"])
+    print("Full cost per task:         INR %.2f   (a person fixes every wrong answer for INR %d)" % (r["full"], MODELS["fix_a_wrong_answer"]))
+    print("Waiting time:               %.1f s typical, %.1f s for the slowest 5%%" % (r["p50"], r["p95"]))
+    print("10000 tasks a month:        INR %s for the models" % format(round(r["per_task"] * 10000), ","))
+    print("QUALITY GATE (%d):          %s" % (GATE, "open" if r["right"] &gt;= GATE else "CLOSED, do not release"))
+    return 0 if r["right"] &gt;= GATE else 1
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["compare"]:
+        print("%-12s %8s %12s %12s %8s" % ("router", "right", "model cost", "full cost", "slowest"))
+        for name in ("all_large", "all_small", "by_length", "by_topic"):
+            r = run_all(dict(SETTINGS, router=name))
+            print("%-12s %5d/%d %8.2f INR %8.2f INR %6.1f s" % (name, r["right"], r["n"], r["per_task"], r["full"], r["p95"]))
+        sys.exit()
+    for a in sys.argv[1:]:
+        key, value = a.split("=", 1)
+        if key not in SETTINGS:
+            sys.exit("Unknown setting: " + key)
+        SETTINGS[key] = {"true": True, "false": False}.get(value, int(value) if value.isdigit() else value)
+    sys.exit(report(SETTINGS))</div></li>
+<li>What do we pay today?
+<div class="code os-win">py cost.py</div>
+<div class="code os-unix">python3 cost.py</div>
+You should see this:
+<div class="code wrap"><span class="c">Settings: router=all_large, cache=false, max_doc_tokens=5000
+Right answers:              37 of 40   wrong: T19 T29 T39
+Sent to the small model:    0 of 40
+Model cost per task:        INR 4.00
+Cost per RIGHT answer:      INR 4.32
+Full cost per task:         INR 7.75   (a person fixes every wrong answer for INR 50)
+Waiting time:               5.2 s typical, 5.2 s for the slowest 5%
+10000 tasks a month:        INR 40,000 for the models
+QUALITY GATE (37):          open</span><span class="ok"></span></div></li>
+<li><b>Guess first:</b> which of these four is the best? The large model for all, the small model for all, short questions to the small model, or easy topics to the small model?
+<div class="code os-win">py cost.py compare</div>
+<div class="code os-unix">python3 cost.py compare</div>
+<div class="code wrap"><span class="c">router          right   model cost    full cost  slowest
+all_large       37/40     4.00 INR     7.75 INR    5.2 s
+all_small       30/40     0.40 INR    12.90 INR    2.0 s
+by_length       33/40     1.48 INR    10.23 INR    5.2 s
+by_topic        37/40     1.48 INR     5.23 INR    5.2 s</span><span class="ok"></span></div></li>
+</ol>
+<div class="say"><b>The cheapest model gives the most expensive service.</b> The small model costs only 0.40 per task, but ten wrong answers make it 12.90. And look at the last two lines: they cost exactly the same, <b>1.48</b>. One of them has four more wrong answers. "I want my money back." is a very short question, and not an easy one.</div>
+</section>
+
+<section id="route">
+<span class="time">10:05 · 10 min</span>
+<h2>Part 2: Four ways to save money</h2>
+<div class="grid g2">
+  <div class="tile mint"><i>🔀</i><b>1. Route</b><span>Easy and safe goes to the small model. Money, anger, safety and comparing go to the large one. If the small model is not sure, it hands over to the large one.</span></div>
+  <div class="tile sand"><i>♻️</i><b>2. Cache</b><span>The same instructions go with every question. Many providers let you reuse them for a small part of the price.</span></div>
+  <div class="tile leaf"><i>✂️</i><b>3. Send less</b><span>Two good paragraphs, not the whole manual. You know this from Webinar 2. It is also cheaper.</span></div>
+  <div class="tile white"><i>🌙</i><b>4. Wait</b><span>Work that can wait until tonight can go in a batch. Many providers charge about half for that.</span></div>
+</div>
+<div class="sim" id="save">
+  <div class="simt">Try it · Switch the savings on, one by one</div>
+  <div class="toggles"><label><input type="checkbox" value="r"> Route by topic</label><label><input type="checkbox" value="c"> Cache the instructions</label></div>
+  <label style="display:grid;gap:6px"><span>Longest document we send: <b class="lim"></b> tokens</span><input type="range" min="0" max="5" step="1" value="5" style="width:100%;accent-color:var(--teal)"></label>
+  <div class="bignum" aria-live="polite"></div>
+  <div class="bar"><i></i></div>
+  <div class="cap" style="min-height:76px"></div>
+</div>
+<div class="warn"><b>Every saving has an edge.</b> Move the slider too far to the left. The model cost still falls, but answers go wrong, because the important line was cut away.</div>
+</section>
+
+<section id="lab2">
+<span class="time lab">10:15 · Lab 2 · 25 min</span>
+<h2>Lab 2: Find the cheapest safe settings</h2>
+<p>There are many combinations. Trying them all is boring for a person and easy for an assistant. Your job is to set the rule: <b>quality may not fall below 37 of 40.</b></p>
+<ol class="steps">
+<li>Try two settings yourself first, without changing a file.
+<div class="code os-win">py cost.py router=by_topic
+py cost.py router=by_topic cache=true</div>
+<div class="code os-unix">python3 cost.py router=by_topic
+python3 cost.py router=by_topic cache=true</div></li>
+<li>Now let your AI assistant search. Open it in this folder.
+<div class="code prompt" id="p1">Read cost.py, models.json, settings.json and tasks.csv. Find the settings with the lowest full cost per task that keep the quality gate open. Try different settings on the command line, and do not change any file yet. Show me a small table of what you tried, and say in one sentence why each step saves money.</div></li>
+<li>In our test runs it found this: route by topic, cache on, documents up to <b>800</b> tokens. Full cost <b>4.64</b> instead of 7.75. Check it yourself, and then look over the edge.
+<div class="code os-win">py cost.py router=by_topic cache=true max_doc_tokens=800
+py cost.py router=by_topic cache=true max_doc_tokens=700</div>
+<div class="code os-unix">python3 cost.py router=by_topic cache=true max_doc_tokens=800
+python3 cost.py router=by_topic cache=true max_doc_tokens=700</div>
+With 700 the gate closes. With 800 it is open.</li>
+<li>Save the best settings.
+<div class="code prompt" id="p2">Good. Save the best settings in settings.json. Change no other file. Then run cost.py and tell me how much we save per month with 10000 tasks, compared with the settings from this morning: all_large, no cache, 5000 document tokens.</div>
+The answer should be about <b>31,120 INR per month</b>: 40,000 became 8,880.</li>
+<li>Do not trust the sentence. Run the program.
+<div class="code os-win">py cost.py</div>
+<div class="code os-unix">python3 cost.py</div></li>
+</ol>
+<div class="say">In both test runs the assistant added something wise: <b>800 is the cheapest setting, and it has no reserve.</b> A limit of 1,000 costs only 0.07 more per task and is safer for new questions. Remember the hidden questions from Webinar 3. And it saw one more thing: most of the remaining cost is not tokens. It is the three answers that both models get wrong.</div>
+</section>
+
+<section id="finops">
+<span class="time">10:45 · 10 min</span>
+<h2>Part 3: AI FinOps, who watches the bill?</h2>
+<p><b>FinOps</b> means that technical teams and finance look at the cloud bill together, every day and not once a year. <b>AI FinOps</b> is the same for AI. It matters more here, because one small bug can call a model a thousand times in a night.</p>
+<div class="scroll"><table>
+<tr><th>Practice</th><th>In simple words</th><th>In our lab</th></tr>
+<tr><td>Showback</td><td>Every team sees what it spends</td><td>One line for each team</td></tr>
+<tr><td>Budget and forecast</td><td>Where will we be at the end of the month?</td><td>"If it goes on like this"</td></tr>
+<tr><td>Alert</td><td>Tell me today, not on the invoice</td><td>More than 1.8 times a normal day</td></tr>
+<tr><td>Hard limit</td><td>Stop by itself, also at 3 in the morning</td><td>You will write this rule in Lab 3</td></tr>
+<tr><td>Release gate</td><td>Cost and quality go through the same door</td><td>The gate in <code>cost.py</code></td></tr>
+</table></div>
+<div class="sim" id="alert">
+  <div class="simt">Try it · Is this a problem, or a normal day?</div>
+  <div class="items"></div>
+  <div class="score" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="lab3">
+<span class="time lab">10:55 · Lab 3 · 15 min</span>
+<h2>Lab 3: A cost alert at night</h2>
+<ol class="steps">
+<li>Create <code>make_usage.py</code>, paste this, and run it. It creates the December log of three teams.
+<div class="code" id="f-usage"># make_usage.py - creates usage.csv: one line for every call of the agents in December. Made-up data.
+import random
+
+random.seed(18)
+TEAMS = {"support": (90, 0.75), "sales": (40, 0.60), "returns": (30, 0.70)}     # calls per day, share of the small model
+lines, call = ["call_id,date,team,task_id,model,tokens,cost_inr"], 0
+
+def add(day, team, task, model, tokens):
+    global call
+    call += 1
+    price = 0.14 if model == "small" else 1.40       # INR per 1000 tokens, questions and answers mixed
+    lines.append("%d,2026-12-%02d,%s,%s,%s,%d,%.2f" % (call, day, team, task, model, tokens, tokens * price / 1000))
+
+for day in range(1, 18):
+    for team, (calls, small) in TEAMS.items():
+        if day == 10 and team == "sales":
+            calls = 85                                # sale day, announced in the calendar
+        for i in range(calls):
+            model = "small" if random.random() &lt; small else "large"
+            add(day, team, "%s-%02d-%03d" % (team[:3].upper(), day, i + 1), model, random.randrange(2200, 3400))
+    if day == 16:
+        for _ in range(640):                          # one task, again and again
+            add(day, "returns", "RET-16-014", "large", random.randrange(5200, 5800))
+
+with open("usage.csv", "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(lines) + "\n")
+with open("calendar.txt", "w", encoding="utf-8") as f:
+    f.write("2026-12-10: one-day sale. The sales team expects about twice the normal questions.\n")
+print("Created usage.csv with %d calls, and calendar.txt" % call)</div>
+<div class="code os-win">py make_usage.py</div>
+<div class="code os-unix">python3 make_usage.py</div></li>
+<li>Create <code>budget.py</code>, paste this, and run it.
+<div class="code" id="f-budget"># budget.py - who spends what, and is something strange going on?
+import csv, sys
+from collections import defaultdict
+
+BUDGET = {"support": 3000, "sales": 2500, "returns": 1500}      # INR for December
+TODAY, DAYS = 17, 31
+
+spend = defaultdict(lambda: defaultdict(float))
+with open("usage.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        spend[row["team"]][int(row["date"][-2:])] += float(row["cost_inr"])
+
+print("%-9s %10s %10s %7s   %s" % ("team", "spent", "budget", "used", "if it goes on like this"))
+alarms = 0
+for team, budget in BUDGET.items():
+    total = sum(spend[team].values())
+    forecast = total / TODAY * DAYS
+    print("%-9s %10.0f %10d %6.0f%%   %.0f INR%s" % (team, total, budget, 100 * total / budget, forecast,
+                                                       "  OVER BUDGET" if forecast &gt; budget else ""))
+for team in BUDGET:
+    days = sorted(spend[team].values())
+    normal = days[len(days) // 2]                               # the middle day is a fair "normal"
+    for day, cost in sorted(spend[team].items()):
+        if cost &gt; 1.8 * normal:
+            alarms += 1
+            print("ALERT: %s spent %.0f INR on 2026-12-%02d. A normal day is %.0f INR." % (team, cost, day, normal))
+sys.exit(1 if alarms else 0)</div>
+<div class="code os-win">py budget.py</div>
+<div class="code os-unix">python3 budget.py</div>
+You should see this:
+<div class="code wrap"><span class="c">team           spent     budget    used   if it goes on like this
+support         1928       3000     64%   3515 INR  OVER BUDGET
+sales           1325       2500     53%   2416 INR
+returns         5686       1500    379%   10368 INR  OVER BUDGET
+ALERT: sales spent 139 INR on 2026-12-10. A normal day is 76 INR.
+ALERT: returns spent 4962 INR on 2026-12-16. A normal day is 45 INR.</span><span class="ok"></span></div></li>
+<li>Two alerts. Let your assistant investigate, in a <b>new chat</b>.
+<div class="code prompt" id="p3">budget.py shows two alerts. Read usage.csv and calendar.txt and find out what happened on each day. Which one is a real problem, what caused it, and how much money was wasted? Suggest one rule that would have stopped it. Do not change any file.</div>
+The sales alert is a <b>false alarm</b>: the calendar announced a sale. The returns alert is <b>real</b>: one single task, <code>RET-16-014</code>, was repeated 640 times by the large model. That wasted about <b>4,920 INR</b>, more than three times the team's budget for the whole month.</li>
+<li>Write the rule that would have stopped it. In our test runs the assistant suggested: <b>after 5 or 10 calls, a task stops and goes to a person.</b> Every normal task in the log needed only one call.</li>
+<li>Finish with the page for your manager.
+<div class="code prompt" id="p4">Write cost_report.md, half a page for a manager, in simple words: what one task costs now and before, if the quality changed, what happened in the returns team, and three rules for next month. Use only numbers from cost.py, budget.py and usage.csv. Say clearly that the prices are made up for training.</div></li>
+</ol>
+<div class="say">Did you see the third problem? There is no alert for it. The <b>support</b> team has no strange day at all, and it will still be over budget at the end of the month. An alert finds accidents. A forecast finds habits. You need both.</div>
+
+<div class="sim" id="replay">
+  <div class="simt">No laptop today? See what our test run produced</div>
+  <div class="btns">
+    <button data-t="p1">🔎 Prompt 1: the search</button>
+    <button data-t="p2">💾 Prompt 2: the saving</button>
+    <button data-t="p3">🚨 Prompt 3: the alert</button>
+    <button data-t="p4">📄 Prompt 4: the report</button>
+  </div>
+  <div class="code wrap" aria-live="polite" style="min-height:190px"><span class="c">Click a button.</span></div>
+  <small style="color:var(--soft)">Shortened from real runs with Claude Code. Your assistant's wording will differ. The numbers should not.</small>
+</div>
+<div class="warn"><b>If your assistant finds a cheaper setting than 4.64:</b> look at the line "Right answers". If it is below 37, the gate is closed and the setting does not count. If it changed <code>cost.py</code> or <code>tasks.csv</code>, paste the original files again.</div>
+</section>
+
+<section id="safety">
+<span class="time">11:10 · 5 min</span>
+<h2>Five habits for a healthy AI bill</h2>
+<div class="grid g2">
+  <div class="tile white"><b>1. Measure cost per solved task</b><span>Not per token, and not per month only.</span></div>
+  <div class="tile white"><b>2. Start with a good model, then go down</b><span>First make it right. Then find the smallest model that keeps it right.</span></div>
+  <div class="tile white"><b>3. Test every saving</b><span>A cheaper setting goes through the same quality gate as a new version.</span></div>
+  <div class="tile white"><b>4. Put a limit on every task</b><span>A maximum number of calls, tokens and minutes. Then a person.</span></div>
+  <div class="tile white"><b>5. Put a name on every call</b><span>Team, task and model. Without it, nobody can explain the bill.</span></div>
+  <div class="tile mint"><b>One line to remember</b><span>Measure, route, optimise, govern, scale.</span></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="time">11:10 · 5 min</span>
+<h2>Quick quiz</h2>
+<p>Six questions. Click an answer to check it.</p>
+<div id="qz"></div>
+<p class="score" aria-live="polite"></p>
+</section>
+
+<section id="week">
+<span class="time">11:15 · 5 min</span>
+<h2>Your week in one picture</h2>
+<p>Five webinars, one shop agent. Click through what you added each day.</p>
+<div class="sim" id="weekflow">
+  <div class="simt">Try it · From a demo to a system you can trust</div>
+  <div class="flow">
+    <div class="node" data-n="1"><i>🔌</i>Connect<br><small>Day 1</small></div>
+    <div class="node" data-n="2"><i>📚</i>Context<br><small>Day 2</small></div>
+    <div class="node" data-n="3"><i>📋</i>Test<br><small>Day 3</small></div>
+    <div class="node" data-n="4"><i>🛡️</i>Protect<br><small>Day 4</small></div>
+    <div class="node" data-n="5"><i>🧮</i>Pay<br><small>Day 5</small></div>
+  </div>
+  <div class="cap" aria-live="polite"></div>
+  <div class="btns"><button class="pri" data-a="next">Next step ▶</button><button data-a="reset">Start again</button></div>
+</div>
+<h3>Your next five working days</h3>
+<ol class="steps">
+<li><b>Monday:</b> choose one small, boring task at your work. Write down what "solved" means.</li>
+<li><b>Tuesday:</b> write 10 test tasks with the right answers. Include two difficult ones and one attack.</li>
+<li><b>Wednesday:</b> build the smallest agent that could work, with one tool and current documents only.</li>
+<li><b>Thursday:</b> run the 10 tasks. Add one limit inside the tool and one step for a person.</li>
+<li><b>Friday:</b> write down the cost per solved task and show it to your manager, together with the score.</li>
+</ol>
+</section>
+
+<section id="real">
+<span class="time">11:20 · 10 min</span>
+<h2>The last slide: this is real</h2>
+<div class="hero" style="margin-top:12px">
+  <h3 style="margin:0;font-size:26px">98% of these teams now manage AI spending</h3>
+  <p>Two years ago it was 31%. That is the answer of 1,192 people in the State of FinOps 2026 survey. <a style="color:#9fd8d0" href="https://data.finops.org/">FinOps Foundation</a></p>
+</div>
+
+<h3>Real prices: small model and large model</h3>
+<div class="scroll"><table>
+<tr><th>Provider</th><th>Small model, input / output</th><th>Large model, input / output</th><th>Difference</th></tr>
+<tr><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a></td><td>Claude Haiku 5.5: $0.10 / $0.50</td><td>Claude Opus 5.5: $4 / $20</td><td>40 times</td></tr>
+<tr><td><a href="https://developers.openai.com/api/docs/pricing">OpenAI</a></td><td>gpt-6-luna: $0.10 / $0.50</td><td>gpt-6.3-astra: $8 / $40</td><td>80 times</td></tr>
+<tr><td><a href="https://aistudio.google.com/docs/pricing">Google</a></td><td>gemini-3.8-flash: $0.75 / $3.75</td><td>gemini-4-carbon: $4 / $20</td><td>about 5 times</td></tr>
+</table></div>
+<p class="note">US dollars per one million tokens, standard price, read on 17 December 2026. Longer inputs can cost more, and Google lists a higher price for gemini-3.8-flash from 1 January 2027. This table compares prices, not quality. All three list about half price for batch work, and cached input for a tenth of the normal price or less on these models. Always check the page before you plan a budget.</p>
+
+<h3>Real tools for what we built</h3>
+<div class="scroll"><table>
+<tr><th>Today, in our lab</th><th>In real tools</th><th>What it does</th></tr>
+<tr><td><code>choose_model</code></td><td><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-router">Microsoft Foundry model router</a></td><td>Judges how demanding a request is and picks a model</td></tr>
+<tr><td><code>choose_model</code></td><td><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html">Amazon Bedrock prompt routing</a></td><td>Chooses between models of one family for each request. English prompts only</td></tr>
+<tr><td><code>cache: true</code></td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a></td><td>Reuses the fixed part of the prompt for a small part of the price</td></tr>
+<tr><td><code>budget.py</code></td><td><a href="https://docs.litellm.ai/docs/proxy/cost_tracking">LiteLLM</a></td><td>One gateway for many models, with spending and budgets per team or key</td></tr>
+<tr><td><code>usage.csv</code></td><td><a href="https://langfuse.com/docs/observability/features/token-and-cost-tracking">Langfuse</a></td><td>Open-source log of every call, with tokens, cost and alerts</td></tr>
+</table></div>
+
+<h3>From companies and research</h3>
+<div class="grid g3">
+  <div class="tile white"><i>🕸️</i><b>Agents use more</b><span>Anthropic reported that its agents use about 4 times more tokens than a chat, and systems with many agents about 15 times more. Use many agents only when the task is worth it. <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, 2025</a></span></div>
+  <div class="tile white"><i>✂️</i><b>Fewer tools, smaller bill</b><span>Vercel removed most tools from its data agent. In its own small test of 5 questions, tokens fell by 37% and the agent was 3.5 times faster. <a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools">Vercel, 2025</a></span></div>
+  <div class="tile white"><i>🎓</i><b>Routing in research</b><span>A trained router cut the cost to less than half in some tests, with the same quality of answers. <a href="https://arxiv.org/abs/2406.18665">RouteLLM paper</a></span></div>
+</div>
+<p class="note">Company numbers are their own reports, not independent tests. Links were checked on 17 December 2026.</p>
+</section>
+
+<section id="gloss">
+<h2>Glossary</h2>
+<dl>
+<dt>Inference</dt><dd>Using a trained model to get an answer.</dd>
+<dt>Token</dt><dd>The unit a model reads, writes and is paid in. About four letters of English.</dd>
+<dt>Unit economics</dt><dd>The cost and value of one unit of work, such as one solved task.</dd>
+<dt>Router</dt><dd>A rule or a small model that decides which model answers a question.</dd>
+<dt>Fallback, escalation</dt><dd>If one model fails or is not sure, a stronger model or a person takes over.</dd>
+<dt>Prompt caching</dt><dd>The provider keeps the fixed part of your prompt and charges less when you reuse it.</dd>
+<dt>Batch</dt><dd>Many requests together, answered later, for a lower price.</dd>
+<dt>Quantisation</dt><dd>Storing a model with less exact numbers, so it runs on smaller and cheaper machines. Test the quality after it.</dd>
+<dt>p50, p95</dt><dd>The typical waiting time, and the time that 95 of 100 requests stay under.</dd>
+<dt>FinOps</dt><dd>Technical teams and finance manage cloud or AI spending together.</dd>
+<dt>Showback</dt><dd>Showing each team what it spends.</dd>
+</dl>
+<footer>AltEdge · Agentic AI Engineering · Webinar 5 of 5. All data and prices in the labs are made up for practice. Tools and prices change quickly, so check the official references. Product names belong to their owners. Thank you for a great week.</footer>
+</section>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// Copy buttons
+$$('.code').forEach(c=>{ if(c.hasAttribute('aria-live')||c.querySelector('.ok')) return;
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy'; c.appendChild(b);
+  b.addEventListener('click',()=>{ const t=c.cloneNode(true); t.querySelector('.copy').remove(); const txt=t.textContent;
+    const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()} });
+});
+
+// Step-by-step diagrams
+function stepper(root,steps,first){ let i=-1; const cap=$('.cap',root);
+  const draw=()=>{ $$('.node',root).forEach(n=>n.classList.toggle('hot',i>=0&&steps[i].on.includes(n.dataset.n)));
+    cap.innerHTML=i<0?first:steps[i].t; $('[data-a=next]',root).textContent=i>=steps.length-1?'Done ✓':'Next step ▶'; };
+  $('[data-a=next]',root).onclick=()=>{ if(i<steps.length-1){i++;draw()} };
+  $('[data-a=reset]',root).onclick=()=>{i=-1;draw()}; draw(); }
+
+// Decide, then see the answer
+function decide(root,items,labels){ const box=$('.items',root),sc=$('.score',root); const st=items.map(()=>null);
+  items.forEach((q,i)=>{ const d=document.createElement('div'); d.className='item';
+    d.innerHTML='<div class="txt">'+q.t+'</div><div class="btns">'+labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')+'</div><small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; st[i]=(+b.dataset.j===q.a); b.setAttribute('aria-pressed','true');
+      d.classList.add(st[i]?'yes':'no'); $('small',d).innerHTML=(st[i]?'<b>Yes.</b> ':'<b>The answer is: '+labels[q.a]+'.</b> ')+q.w;
+      const n=st.filter(x=>x!==null).length; sc.textContent='You agree on '+st.filter(x=>x).length+' of '+n; }); }); }
+
+// Replays of the test run
+function replay(root,R){ const out=$('.code',root); $$('button',root).forEach(b=>b.onclick=()=>{ $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b)); out.innerHTML=R[b.dataset.t]; }); }
+
+// Operating system choice
+(function(){ let os='win'; const p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'').toLowerCase();
+  if(p.includes('mac')) os='mac'; else if(p.includes('linux')||p.includes('x11')) os='linux';
+  try{ const v=localStorage.getItem('w1-os'); if(['win','mac','linux'].includes(v)) os=v; }catch(e){}
+  const set=v=>{ document.body.classList.remove('win','mac','linux'); document.body.classList.add(v);
+    $$('.ospick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===v)); try{localStorage.setItem('w1-os',v)}catch(e){} };
+  $$('.ospick button').forEach(b=>b.onclick=()=>set(b.dataset.os)); set(os); })();
+
+// Quiz
+function quiz(Q){ const box=$('#qz'),sc=$('#quiz .score'); const st=Q.map(()=>null);
+  Q.forEach((q,i)=>{ const d=document.createElement('div'); d.className='q';
+    d.innerHTML=`<p>${i+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'<small></small>';
+    box.appendChild(d);
+    $$('button',d).forEach(b=>b.onclick=()=>{ if(st[i]!==null) return; const j=+b.dataset.j; st[i]=j===q[2];
+      b.classList.add(st[i]?'right':'wrong'); $$('button',d)[q[2]].classList.add('right'); $('small',d).textContent=(st[i]?'Correct. ':'Not quite. ')+q[3];
+      const done=st.filter(x=>x!==null).length; sc.textContent='Score: '+st.filter(x=>x).length+' of '+done+(done===Q.length?'. Well done for finishing!':''); }); }); }
+
+// Highlight current section in the menu
+(function(){ const links=$$('nav a'); const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('on')); const a=map.get(e.target.id); if(a)a.classList.add('on'); } }),{rootMargin:'-20% 0px -70% 0px'});
+  map.forEach((a,id)=>{const el=document.getElementById(id); if(el)io.observe(el)}); })();
+
+// What one question costs
+(function(){ const root=$('#parts'),M={l:{i:1,o:5,n:'Large model'},s:{i:.1,o:.5,n:'Small model'}};
+  const P=[['Instructions',1000,'i'],['Documents',1500,'i'],['Answer',300,'o']];
+  $$('button',root).forEach(b=>b.onclick=()=>{ const m=M[b.dataset.k]; $$('button',root).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const c=P.map(p=>p[1]*m[p[2]]/1000), t=c.reduce((a,x)=>a+x,0);
+    $('.rows',root).innerHTML=P.map((p,i)=>`<div class="rw" style="grid-template-columns:104px 1fr 92px"><span>${p[0]}</span><div class="bar"><i style="width:${100*c[i]/1.5}%"></i></div><span>${c[i].toFixed(2)} INR</span></div>`).join('');
+    $('.bignum',root).textContent=t.toFixed(2)+' INR'; $('.cap',root).textContent='1,000 tokens of instructions, 1,500 tokens of documents and an answer of 300 tokens. 10,000 questions a month cost '+Math.round(t*10000).toLocaleString('en-US')+' INR.'; });
+  $$('button',root)[0].click(); })();
+
+// Savings: real results of cost.py for every combination
+(function(){ const root=$('#save'),R={"00-400": [2.9, 29.15, 19], "00-600": [3.1, 14.35, 31], "00-700": [3.2, 9.45, 35], "00-800": [3.3, 7.05, 37], "00-1000": [3.5, 7.25, 37], "00-5000": [4.0, 7.75, 37], "01-400": [2.0, 28.25, 19], "01-600": [2.2, 13.45, 31], "01-700": [2.3, 8.55, 35], "01-800": [2.4, 6.15, 37], "01-1000": [2.6, 6.35, 37], "01-5000": [3.1, 6.85, 37], "10-400": [1.07, 27.32, 19], "10-600": [1.15, 12.4, 31], "10-700": [1.18, 7.43, 35], "10-800": [1.22, 4.97, 37], "10-1000": [1.29, 5.04, 37], "10-5000": [1.48, 5.23, 37], "11-400": [0.74, 26.99, 19], "11-600": [0.81, 12.06, 31], "11-700": [0.85, 7.1, 35], "11-800": [0.89, 4.64, 37], "11-1000": [0.96, 4.71, 37], "11-5000": [1.15, 4.9, 37]},L=[400,600,700,800,1000,5000]; const sl=$('input[type=range]',root);
+  const draw=()=>{ const k=$$('.toggles input',root).map(x=>x.checked?1:0).join('')+'-'+L[+sl.value], r=R[k]; $('.lim',root).textContent=L[+sl.value].toLocaleString('en-US');
+    $('.bignum',root).textContent=r[1].toFixed(2)+' INR full cost'; const b=$('.bar i',root); b.style.width=Math.min(100,100*r[1]/30)+'%'; b.className=r[2]>=37?'good':'low';
+    $('.cap',root).innerHTML='Model cost: <b>'+r[0].toFixed(2)+' INR</b> per task. Right answers: <b>'+r[2]+' of 40</b>. '+(r[2]>=37?'Quality gate: open.':'<b>Quality gate: closed.</b> The model is cheaper, and people must repair '+(40-r[2])+' answers.'); };
+  $$('input',root).forEach(i=>i.oninput=draw); draw(); })();
+
+decide($('#alert'),[
+ {t:'The sales agent has twice as many calls as usual. The calendar says: one-day sale.',a:0,w:'More customers, more calls, normal price per call. Alerts need context.'},
+ {t:'One task has called the large model 640 times in one night.',a:1,w:'This is a loop. Nobody asked 640 questions. Stop it first, then find out why.'},
+ {t:'The bill is 10% lower this week, and more customers ask for a person.',a:1,w:'The saving moved the work to people. Look at the cost per solved task.'},
+ {t:'Support spends a little more than its budget, every single day.',a:1,w:'No alert will ring, because no day is strange. Only the forecast shows it.'}],
+ ['🙂 Normal','🚨 Problem']);
+
+stepper($('#weekflow'),[
+ {on:['1'],t:'<b>Connect.</b> One MCP server, and the agent can use real tools.'},
+ {on:['1','2'],t:'<b>Context.</b> The current policy, the right customer and a memory. The answer to "can I return my headphones?" became correct.'},
+ {on:['2','3'],t:'<b>Test.</b> 40 tasks, traces and a judge that agrees with a human. No more "it looked good".'},
+ {on:['3','4'],t:'<b>Protect.</b> Three guards, a person for big decisions and an audit trail. 5 attacks became 0.'},
+ {on:['4','5'],t:'<b>Pay.</b> The cost of every solved task, a router and a limit. Same quality, 78% less for the models.'}],
+ '<b>On Monday morning:</b> a chatbot that could only talk. Press Next step.');
+
+replay($('#replay'),{
+ p1:'<span class="c">Assistant, after trying many settings:</span>\n\nSettings                        Right  Model  Full cost  Gate\nall_large, no cache, 5000       37     4.00    7.75      open\nall_small                       30     0.40   12.90      closed\nby_length                       33     1.48   10.23      closed\nby_topic                        37     1.48    5.23      open\nby_topic, cache                 37     1.15    4.90      open\n<span class="ok">by_topic, cache, 800 tokens     37     0.89    4.64      open</span>\nby_topic, cache, 799 tokens     35     0.89    7.14      closed\n\nThere is no safety margin: 799 already breaks T12 and T27.\nA limit of 1000 would be safer and costs slightly more.',
+ p2:'<span class="c">Assistant, after saving settings.json:</span>\n\nPer month, 10000 tasks     Before       Now      Saved\nModels only                40,000     8,880     31,120\nWith repairs by people     77,500    46,380     31,120\n\nQuality: still 37 of 40, so the gate is open.\nSpeed: the typical wait drops from 5.2 to 2.0 seconds.\n\n<span class="ok">This assumes that real questions look like these 40 test\ntasks, and the prices are made up for the class.</span>',
+ p3:'<span class="c">Assistant, about the two alerts:</span>\n\n                   Sales, 10 Dec    Returns, 16 Dec\nCalls              85 (normal 40)   670 (normal 30)\nDifferent tasks    85               30, one made 641 calls\nIn the calendar?   yes, a sale      no\nVerdict            false alarm      real problem\n\nTask RET-16-014 was repeated 640 times by the large model.\nWasted: about INR 4,920.\n\n<span class="ok">Rule: no task may make more than 5 calls. Then it stops and\ngoes to a person. The rule must run inside the agent.\nbudget.py only reports money that is already spent.</span>',
+ p4:'<span class="c">Assistant, from cost_report.md (shortened):</span>\n\nThe prices and usage data are made up for training.\n\n                              Before     Now\nAI cost per task               4.00      0.89\nFull cost, with repairs        7.75      4.64\nRight answers               37 of 40  37 of 40\n\nThree rules for next month\n1. Stop stuck tasks: after 10 calls, a person takes over.\n2. Protect quality: nothing goes live below 37 of 40.\n3. Check spending every day. Start with support: it is\n   heading for INR 3,515 with a budget of INR 3,000.'});
+
+quiz([
+ ['The small model costs 0.40 per task and the large one 4.00. Why was "small for everything" the most expensive choice?',['The small model was slower','Ten wrong answers had to be repaired by people','The prices were wrong'],1,'12.90 with repairs. Cheap and wrong is expensive.'],
+ ['Two routers cost exactly 1.48. Which one is better?',['The one with more right answers','The one with the shorter code','They are the same'],0,'37 right answers against 33. You cannot see this on the bill.'],
+ ['Why does caching save money?',['It makes answers shorter','It uses a smaller model','The same instructions are sent every time, and reused text is cheaper'],2,'1,000 tokens of instructions went with every question.'],
+ ['With a document limit of 700 tokens the model cost falls again. Why do we not use it?',['Two more answers go wrong, and the quality gate closes','It is too slow','The cache stops working'],0,'We cut away the line that the answer needed.'],
+ ['One task called the model 640 times at night. What would have helped most?',['A report at the end of the month','A maximum number of calls for each task','A cheaper model'],1,'An alert tells you. A hard limit stops it.'],
+ ['What is the best number for your manager?',['Price per million tokens','Total number of calls','Cost per solved task, together with the quality score'],2,'One number for money, one for quality, always together.']]);
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # MCP Python Labs
 
-Hands-on labs for a four-day Agentic AI webinar series. Each day has its own self-contained Python lab and an HTML study guide you open in a browser. Days 1 and 2 build [Model Context Protocol](https://modelcontextprotocol.io) servers you can connect to Claude Code or any other MCP client. Day 3 evaluates an agent, and Day 4 puts guardrails around one. A separate leave-agent exercise uses ideas from Days 2 to 4 together.
+Hands-on labs for a five-day Agentic AI webinar series. Each day has its own self-contained Python lab and an HTML study guide you open in a browser. Days 1 and 2 build [Model Context Protocol](https://modelcontextprotocol.io) servers you can connect to Claude Code or any other MCP client. Day 3 evaluates an agent, Day 4 puts guardrails around one, and Day 5 works out what running one costs. A separate leave-agent exercise uses ideas from Days 2 to 4 together.
 
 | Day | Topic | Lab folder | Study guide |
 |-----|-------|------------|-------------|
@@ -8,6 +8,7 @@ Hands-on labs for a four-day Agentic AI webinar series. Each day has its own sel
 | **Day 2** | Context engineering | [`context-lab/`](context-lab/) | [`AltEdge_Agentic_AI_Webinar_2.html`](AltEdge_Agentic_AI_Webinar_2.html) |
 | **Day 3** | Agent evals and LLM-as-judge | [`eval-lab/`](eval-lab/) | [`AltEdge_Agentic_AI_Webinar_3.html`](AltEdge_Agentic_AI_Webinar_3.html) |
 | **Day 4** | Guardrails and AI governance | [`guard-lab/`](guard-lab/) | [`AltEdge_Agentic_AI_Webinar_4.html`](AltEdge_Agentic_AI_Webinar_4.html) |
+| **Day 5** | Inference economics and AI FinOps | [`cost-lab/`](cost-lab/) | [`AltEdge_Agentic_AI_Webinar_5.html`](AltEdge_Agentic_AI_Webinar_5.html) |
 | Exercise | Context, guardrails and evals in one agent | [`leave-agent/`](leave-agent/) | its own [`README.md`](leave-agent/README.md) |
 
 The labs are independent. None imports from another, and the two MCP labs each have their own virtual environment. All the data is made up.
@@ -135,6 +136,39 @@ The guards are teaching examples, not production security. `governance.md` lists
 
 ---
 
+## Day 5: `cost-lab`, inference economics and AI FinOps
+
+**Topic:** Inference economics and AI FinOps · **Study guide:** `AltEdge_Agentic_AI_Webinar_5.html`
+
+The lab works out what an agent costs per task, and whether a cheaper setup still gives right answers. It also tracks a month of spending against team budgets and catches a runaway task. It calls no model APIs: the prices, tasks and usage are all made up for the class, in INR, and they are not real provider prices. It uses only the Python standard library.
+
+Files:
+- `cost.py`: runs 40 tasks (`tasks.csv`) through one setup and reports right answers, cost per task, cost per *right* answer, and the full cost per task. The full cost includes INR 50 for a person to fix each wrong answer. It also reports waiting time and a **quality gate of 37/40**, which today's quality sets: a cheaper setup must not drop below it.
+- `settings.json`: the current setup, which you can change. `router` decides which tasks go to the small or large model (`all_large`, `all_small`, `by_length` or `by_topic`). `cache` makes repeated instructions cheaper. `max_doc_tokens` limits how much document text is sent.
+- `models.json`: made-up prices and speeds for a small and a large model.
+- `budget.py`: reads `usage.csv` (December 1–17, about 3,400 calls) and shows each team's spending, budget and month-end forecast. It flags any day that costs more than 1.8 times a normal day.
+- `make_usage.py`: regenerates `usage.csv` and `calendar.txt`. The random seed is fixed, so the result is always the same.
+- `cost_report.md`: a sample write-up of the findings.
+
+Run these from inside `cost-lab/`:
+
+```powershell
+cd cost-lab
+python cost.py                                                  # current setup: 37/40 right, INR 0.89 a task, gate open
+python cost.py router=all_large cache=false max_doc_tokens=5000 # the "before": 37/40 right, INR 4.00 a task
+python cost.py router=all_small                                 # cheapest per task, but 30/40: gate CLOSED
+python cost.py compare                                          # all four routers side by side
+python budget.py                                                # forecasts and alerts; exits 1 when it alerts
+```
+
+What it shows:
+- **Cheapest per task isn't cheapest overall.** `all_small` costs INR 0.24 a task in model charges, but INR 12.74 once wrong answers are fixed. `by_topic` costs INR 4.64 all in, with the same quality as `all_large`.
+- **Two alerts, only one real problem.** Sales spent more on December 10, but `calendar.txt` explains it: there was a one-day sale. Returns spent INR 4,962 on December 16 against a normal day of INR 45, because one task (RET-16-014) ran 641 times. Returns is forecast at INR 10,368 against a INR 1,500 budget.
+
+The lab doesn't save the output of `cost.py` and `budget.py`. `make_usage.py` overwrites `usage.csv` and `calendar.txt`, but with the same content each time.
+
+---
+
 ## Exercise: `leave-agent`, an HR leave agent
 
 A small agent that answers casual-leave questions, checks an employee's balance, and applies for leave. It combines ideas from earlier days: context from the current policy with its source cited (Day 2), evals (Day 3), and guardrails (Day 4). It uses only the Python standard library. See [`leave-agent/README.md`](leave-agent/README.md) for the full design and how it evolved.
@@ -165,7 +199,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The MCP labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`. Days 3 and 4 and the leave agent need no setup beyond Python itself.
+The MCP labs need MCP Python SDK 2.x (`mcp>=2,<3`), which provides `mcp.server.MCPServer`. Days 3, 4 and 5 and the leave agent need no setup beyond Python itself.
 
 ## Connecting to an MCP client
 
